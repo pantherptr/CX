@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="robots" content="noindex, nofollow">
+<title>Pubblica · Panthers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%2371c928' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 2.5c1.6 4.6 2.3 9.4 2 14.4'%2F%3E%3Cpath d='M11.4 1.6c1.9 5.3 2.7 10.9 2.4 16.8'%2F%3E%3Cpath d='M17.6 3.2c1.5 4.4 2.1 9 1.8 13.8'%2F%3E%3Cpath d='M3 20.4c3.4 2.1 7.4 2.8 11.4 2'%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="brand.css">
+<style>
+body { padding-bottom: 60px; }
+
+.bar { position: sticky; top: 0; z-index: 20; margin-inline: -20px; padding-inline: 20px; background: rgba(10,10,10,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+.bar .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+
+nav.tabs { display: flex; gap: 4px; margin-inline: -20px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.tab { position: relative; padding: 16px 14px; border: 0; background: transparent; color: var(--dim); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.tab:hover { color: var(--muted); }
+.tab[aria-selected="true"] { color: var(--fg); }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; background: var(--metal); }
+
+.cols { display: grid; gap: 28px; align-items: start; padding-block: 28px; }
+@media (min-width: 940px) { .cols { grid-template-columns: 1fr 1.25fr; gap: 36px; } }
+
+.panel { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.panel-head h2 { font-size: 22px; }
+.panel-body { padding: 18px; }
+
+/* list */
+.items { display: grid; gap: 1px; background: var(--line); }
+.item { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--surface); min-width: 0; }
+.item:hover { background: var(--surface-2); }
+.item-main { flex: 1; min-width: 0; }
+.item-title { font-weight: 700; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.item-sub { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 3px; }
+.item-acts { display: flex; gap: 6px; flex-shrink: 0; }
+.icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--dim); cursor: pointer; transition: color .2s, border-color .2s; }
+.icon-btn:hover { color: var(--fg); border-color: var(--dim); }
+.icon-btn.danger:hover { color: #e07b6b; border-color: #e07b6b; }
+.tag-sample { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line)); border-radius: 3px; padding: 2px 6px; }
+
+/* form */
+form { display: grid; gap: 18px; }
+.field-row { display: grid; gap: 18px; }
+@media (min-width: 560px) { .field-row { grid-template-columns: 1fr 1fr; } }
+select, textarea {
+  width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--surface-2); color: var(--fg); font-family: var(--body); font-size: 16px;
+}
+textarea { min-height: 220px; line-height: 1.6; resize: vertical; }
+select:focus, textarea:focus { outline: none; border-color: var(--acid); }
+input[type="date"], input[type="number"], input[type="url"] {
+  width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--surface-2); color: var(--fg); font-family: var(--body); font-size: 16px;
+}
+.hint { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--dim); }
+.hint code { font-family: var(--mono); font-size: 12px; color: var(--acid); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* lessons */
+.lessons { display: grid; gap: 10px; }
+.lesson { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); }
+.lesson-top { display: flex; gap: 10px; align-items: center; }
+.lesson-top input { flex: 1; min-width: 0; }
+.lesson-top .mins { width: 96px; flex: none; }
+.lesson textarea { min-height: 110px; background: var(--surface); }
+
+.empty-list { padding: 30px 18px; text-align: center; color: var(--dim); font-size: 14px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); z-index: 50; padding: 12px 20px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--acid); color: var(--fg); font-size: 14px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%); }
+
+.code-big { margin: 0 0 18px; font-family: var(--mono); font-size: clamp(24px, 6vw, 34px); font-weight: 700;
+  letter-spacing: .1em; color: var(--acid); text-align: center; padding: 22px 10px;
+  background: var(--bg); border: 1px dashed var(--line); border-radius: 6px; }
+.code-row { font-family: var(--mono); font-size: 14px; letter-spacing: .08em; color: var(--acid); }
+.code-when { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="inner bar-in">
+    <a href="area.html" class="logo" aria-label="Panthers"><img src="img/ptr-wordmark.png" alt="PTR" width="900" height="656" decoding="async"></a>
+    <div class="tools">
+      <button class="btn-ghost" id="export">Scarica backup</button>
+      <button class="btn-ghost" id="import-btn">Carica backup</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+      <a class="btn-ghost" href="area.html">Vedi l'area →</a>
+    </div>
+  </div>
+</div>
+
+<div class="inner">
+  <nav class="tabs" role="tablist" aria-label="Sezioni">
+    <button class="tab" role="tab" data-view="posts" aria-selected="true">Contenuti</button>
+    <button class="tab" role="tab" data-view="courses" aria-selected="false">Corsi</button>
+    <button class="tab" role="tab" data-view="codes" aria-selected="false">Codici</button>
+  </nav>
+
+  <p class="notice warn" style="margin-top:20px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"></path><path d="M12 17h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>
+    <span><b>Salvataggio locale.</b> Finché non colleghiamo Supabase, quello che scrivi resta solo in questo browser: non lo vedono i membri e sparisce se pulisci i dati del sito. Scarica il backup quando scrivi qualcosa che vuoi tenere.</span>
+  </p>
+
+  <!-- CONTENUTI -->
+  <section id="view-posts" class="cols">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Contenuti</h2>
+        <button class="btn-ghost" id="new-post">+ Nuovo</button>
+      </div>
+      <div class="items" id="post-list"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="post-form-title">Nuovo contenuto</h2></div>
+      <div class="panel-body">
+        <form id="post-form">
+          <input type="hidden" id="p-id">
+          <div>
+            <label for="p-title">Titolo</label>
+            <input type="text" id="p-title" required placeholder="Es. Riparazioni a domicilio">
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="p-cat">Categoria</label>
+              <select id="p-cat">
+                <option value="idee">Idee di business</option>
+                <option value="inv">Investimenti</option>
+                <option value="opp">Opportunità</option>
+              </select>
+            </div>
+            <div>
+              <label for="p-date">Data</label>
+              <input type="date" id="p-date" required>
+            </div>
+          </div>
+          <div>
+            <label for="p-excerpt">Anteprima</label>
+            <textarea id="p-excerpt" style="min-height:80px" required placeholder="Due righe che si leggono nella scheda dell'archivio."></textarea>
+          </div>
+          <div>
+            <label for="p-body">Testo</label>
+            <textarea id="p-body" required placeholder="Scrivi qui."></textarea>
+            <p class="hint">Riga vuota per andare a capo. <code>## Titolo</code> per un titoletto, <code>- cosa</code> per un elenco, <code>**parola**</code> per il grassetto.</p>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn">Salva</button>
+            <button type="button" class="btn-ghost" id="post-cancel">Annulla</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORSI -->
+  <section id="view-courses" class="cols" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Corsi</h2>
+        <button class="btn-ghost" id="new-course">+ Nuovo</button>
+      </div>
+      <div class="items" id="course-list"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="course-form-title">Nuovo corso</h2></div>
+      <div class="panel-body">
+        <form id="course-form">
+          <input type="hidden" id="c-id">
+          <div>
+            <label for="c-title">Titolo del corso</label>
+            <input type="text" id="c-title" required placeholder="Es. Partire da zero">
+          </div>
+          <div>
+            <label for="c-summary">Descrizione</label>
+            <textarea id="c-summary" style="min-height:80px" required placeholder="Cosa impara chi lo segue."></textarea>
+          </div>
+
+          <div>
+            <label>Lezioni</label>
+            <div class="lessons" id="lessons"></div>
+            <p class="actions" style="margin-top:12px"><button type="button" class="btn-ghost" id="add-lesson">+ Aggiungi lezione</button></p>
+            <p class="hint">Il video non si carica qui: incolli il link del servizio dove lo tieni. Lascia vuoto finché non l'hai registrato.</p>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn">Salva corso</button>
+            <button type="button" class="btn-ghost" id="course-cancel">Annulla</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODICI -->
+  <section id="view-codes" class="cols" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Codici consegnati</h2>
+        <button class="btn-ghost" id="new-code">+ Genera</button>
+      </div>
+      <div class="items" id="code-list"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Ultimo codice</h2></div>
+      <div class="panel-body">
+        <p class="code-big" id="code-out">—</p>
+        <div class="actions">
+          <button type="button" class="btn" id="copy-code">Copia il codice</button>
+          <button type="button" class="btn-ghost" id="copy-msg">Copia il messaggio</button>
+        </div>
+        <div style="margin-top:18px">
+          <label for="code-note">A chi l'hai dato (solo per te)</label>
+          <input type="text" id="code-note" placeholder="Es. Luca, Telegram, 8 dicembre">
+        </div>
+        <p class="hint">Il codice vale subito, non serve ripubblicare il sito. Chi ce l'ha entra da <b>Entra → Il tuo codice</b>.</p>
+        <p class="notice warn" style="margin-top:16px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"></path><path d="M12 17h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>
+          <span>Il controllo del codice avviene nel browser: tiene fuori i curiosi, non un tecnico. Per un accesso vero serve il server (Supabase). Un codice consegnato non si può revocare finché non c'è.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="access.js"></script>
+<script src="store.js"></script>
+<script>
+(function () {
+  Store.seed();
+  var qs = function (s) { return document.querySelector(s); };
+  var ICON_EDIT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>';
+  var ICON_COPY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>';
+  var ICON_DEL  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg>';
+
+  function toast(msg) {
+    var t = qs('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function today() { return new Date().toISOString().slice(0, 10); }
+
+  /* ── Tabs ── */
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      ['posts', 'courses', 'codes'].forEach(function (v) { qs('#view-' + v).hidden = v !== t.dataset.view; });
+      if (t.dataset.view === 'codes') renderCodes();
+      document.querySelectorAll('.tab').forEach(function (o) {
+        o.setAttribute('aria-selected', String(o === t));
+      });
+    });
+  });
+
+  /* ── Contenuti ── */
+  function renderPosts() {
+    var list = Store.listPosts();
+    var wrap = qs('#post-list');
+    wrap.textContent = '';
+    if (!list.length) {
+      var e = document.createElement('p');
+      e.className = 'empty-list';
+      e.textContent = 'Nessun contenuto. Premi "+ Nuovo" per scriverne uno.';
+      wrap.appendChild(e);
+      return;
+    }
+    list.forEach(function (p) {
+      var row = document.createElement('div');
+      row.className = 'item';
+
+      var main = document.createElement('div');
+      main.className = 'item-main';
+      var t = document.createElement('div');
+      t.className = 'item-title';
+      t.textContent = p.title;
+      var s = document.createElement('div');
+      s.className = 'item-sub';
+      s.textContent = Store.CATS[p.cat] + ' · ' + p.date;
+      main.append(t, s);
+      if (p.sample) {
+        var tag = document.createElement('span');
+        tag.className = 'tag-sample';
+        tag.textContent = 'esempio';
+        s.append(' ');
+        main.appendChild(tag);
+      }
+
+      var acts = document.createElement('div');
+      acts.className = 'item-acts';
+      var ed = document.createElement('button');
+      ed.className = 'icon-btn'; ed.title = 'Modifica'; ed.setAttribute('aria-label', 'Modifica ' + p.title);
+      ed.innerHTML = ICON_EDIT;
+      ed.addEventListener('click', function () { editPost(p.id); });
+      var del = document.createElement('button');
+      del.className = 'icon-btn danger'; del.title = 'Elimina'; del.setAttribute('aria-label', 'Elimina ' + p.title);
+      del.innerHTML = ICON_DEL;
+      del.addEventListener('click', function () {
+        if (del.dataset.armed) { Store.removePost(p.id); renderPosts(); resetPost(); toast('Contenuto eliminato'); return; }
+        del.dataset.armed = '1'; del.textContent = 'Sicuro?';
+        setTimeout(function () { delete del.dataset.armed; del.innerHTML = ICON_DEL; }, 3200);
+      });
+      acts.append(ed, del);
+
+      row.append(main, acts);
+      wrap.appendChild(row);
+    });
+  }
+
+  function resetPost() {
+    qs('#post-form').reset();
+    qs('#p-id').value = '';
+    qs('#p-date').value = today();
+    qs('#post-form-title').textContent = 'Nuovo contenuto';
+  }
+  function editPost(id) {
+    var p = Store.getPost(id);
+    if (!p) return;
+    qs('#p-id').value = p.id;
+    qs('#p-title').value = p.title;
+    qs('#p-cat').value = p.cat;
+    qs('#p-date').value = p.date;
+    qs('#p-excerpt').value = p.excerpt;
+    qs('#p-body').value = p.body;
+    qs('#post-form-title').textContent = 'Modifica contenuto';
+    qs('#p-title').focus();
+  }
+  qs('#post-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var saved = Store.savePost({
+      id: qs('#p-id').value || '',
+      cat: qs('#p-cat').value,
+      date: qs('#p-date').value,
+      title: qs('#p-title').value.trim(),
+      excerpt: qs('#p-excerpt').value.trim(),
+      body: qs('#p-body').value
+    });
+    if (!saved) { toast('Spazio esaurito: scarica un backup e libera il browser'); return; }
+    renderPosts(); resetPost(); toast('Contenuto salvato');
+  });
+  qs('#new-post').addEventListener('click', function () { resetPost(); qs('#p-title').focus(); });
+  qs('#post-cancel').addEventListener('click', resetPost);
+
+  /* ── Corsi ── */
+  function lessonRow(l) {
+    l = l || { id: Store.uid('l'), title: '', minutes: '', video: '', body: '' };
+    var box = document.createElement('div');
+    box.className = 'lesson';
+    box.dataset.id = l.id;
+
+    var top = document.createElement('div');
+    top.className = 'lesson-top';
+    var title = document.createElement('input');
+    title.type = 'text'; title.placeholder = 'Titolo della lezione'; title.value = l.title; title.className = 'l-title';
+    var mins = document.createElement('input');
+    mins.type = 'number'; mins.min = '0'; mins.placeholder = 'min'; mins.value = l.minutes || ''; mins.className = 'mins l-min';
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'icon-btn danger'; del.title = 'Togli lezione'; del.setAttribute('aria-label', 'Togli lezione');
+    del.innerHTML = ICON_DEL;
+    del.addEventListener('click', function () { box.remove(); });
+    top.append(title, mins, del);
+
+    var video = document.createElement('input');
+    video.type = 'url'; video.placeholder = 'Link del video (facoltativo)'; video.value = l.video || ''; video.className = 'l-video';
+
+    var body = document.createElement('textarea');
+    body.placeholder = 'Cosa si impara in questa lezione'; body.value = l.body || ''; body.className = 'l-body';
+
+    box.append(top, video, body);
+    return box;
+  }
+
+  function renderCourses() {
+    var list = Store.listCourses();
+    var wrap = qs('#course-list');
+    wrap.textContent = '';
+    if (!list.length) {
+      var e = document.createElement('p');
+      e.className = 'empty-list';
+      e.textContent = 'Nessun corso. Premi "+ Nuovo" per crearne uno.';
+      wrap.appendChild(e);
+      return;
+    }
+    list.forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'item';
+      var main = document.createElement('div');
+      main.className = 'item-main';
+      var t = document.createElement('div');
+      t.className = 'item-title';
+      t.textContent = c.title;
+      var s = document.createElement('div');
+      s.className = 'item-sub';
+      var n = (c.lessons || []).length;
+      s.textContent = n + (n === 1 ? ' lezione' : ' lezioni');
+      main.append(t, s);
+      if (c.sample) {
+        var tag = document.createElement('span');
+        tag.className = 'tag-sample';
+        tag.textContent = 'esempio';
+        main.appendChild(tag);
+      }
+      var acts = document.createElement('div');
+      acts.className = 'item-acts';
+      var ed = document.createElement('button');
+      ed.className = 'icon-btn'; ed.title = 'Modifica'; ed.setAttribute('aria-label', 'Modifica ' + c.title);
+      ed.innerHTML = ICON_EDIT;
+      ed.addEventListener('click', function () { editCourse(c.id); });
+      var del = document.createElement('button');
+      del.className = 'icon-btn danger'; del.title = 'Elimina'; del.setAttribute('aria-label', 'Elimina ' + c.title);
+      del.innerHTML = ICON_DEL;
+      del.addEventListener('click', function () {
+        if (del.dataset.armed) { Store.removeCourse(c.id); renderCourses(); resetCourse(); toast('Corso eliminato'); return; }
+        del.dataset.armed = '1'; del.textContent = 'Sicuro?';
+        setTimeout(function () { delete del.dataset.armed; del.innerHTML = ICON_DEL; }, 3200);
+      });
+      acts.append(ed, del);
+      row.append(main, acts);
+      wrap.appendChild(row);
+    });
+  }
+
+  function resetCourse() {
+    qs('#course-form').reset();
+    qs('#c-id').value = '';
+    qs('#lessons').textContent = '';
+    qs('#lessons').appendChild(lessonRow());
+    qs('#course-form-title').textContent = 'Nuovo corso';
+  }
+  function editCourse(id) {
+    var c = Store.getCourse(id);
+    if (!c) return;
+    qs('#c-id').value = c.id;
+    qs('#c-title').value = c.title;
+    qs('#c-summary').value = c.summary;
+    var wrap = qs('#lessons');
+    wrap.textContent = '';
+    (c.lessons || []).forEach(function (l) { wrap.appendChild(lessonRow(l)); });
+    if (!(c.lessons || []).length) wrap.appendChild(lessonRow());
+    qs('#course-form-title').textContent = 'Modifica corso';
+    qs('#c-title').focus();
+  }
+  qs('#add-lesson').addEventListener('click', function () {
+    var row = lessonRow();
+    qs('#lessons').appendChild(row);
+    row.querySelector('.l-title').focus();
+  });
+  qs('#course-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var lessons = [].map.call(qs('#lessons').children, function (box) {
+      return {
+        id: box.dataset.id,
+        title: box.querySelector('.l-title').value.trim(),
+        minutes: Number(box.querySelector('.l-min').value) || 0,
+        video: box.querySelector('.l-video').value.trim(),
+        body: box.querySelector('.l-body').value
+      };
+    }).filter(function (l) { return l.title; });
+
+    var saved = Store.saveCourse({
+      id: qs('#c-id').value || '',
+      title: qs('#c-title').value.trim(),
+      summary: qs('#c-summary').value.trim(),
+      lessons: lessons
+    });
+    if (!saved) { toast('Spazio esaurito: scarica un backup e libera il browser'); return; }
+    renderCourses(); resetCourse(); toast('Corso salvato');
+  });
+  qs('#course-cancel').addEventListener('click', resetCourse);
+
+  /* ── Backup ── */
+  qs('#export').addEventListener('click', function () {
+    var blob = new Blob([Store.exportAll()], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'panthers-backup-' + today() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast('Backup scaricato');
+  });
+  qs('#import-btn').addEventListener('click', function () { qs('#import-file').click(); });
+  qs('#import-file').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        Store.importAll(r.result);
+        renderPosts(); renderCourses(); resetPost(); resetCourse();
+        toast('Backup caricato');
+      } catch (err) { toast('File non valido'); }
+    };
+    r.readAsText(file);
+    e.target.value = '';
+  });
+
+  /* ── Codici ── */
+  var lastCode = '';
+  function codeMsg(c) {
+    return 'Ecco il tuo accesso.\n\nCodice: ' + c + '\n\nVai su https://ptrpanthers.vercel.app, premi ENTRA e inseriscilo. Non passarlo a nessuno.';
+  }
+  function renderCodes() {
+    var list = Access.listCodes();
+    var wrap = qs('#code-list');
+    if (!list.length) {
+      wrap.innerHTML = '<p class="empty">Nessun codice ancora. Premi Genera quando qualcuno ti scrive.</p>';
+      return;
+    }
+    wrap.innerHTML = '';
+    list.forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'item';
+      row.innerHTML = '<div class="item-main"><div class="item-title code-row">' + c.code + '</div>' +
+        '<div class="item-sub">' + new Date(c.at).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }) +
+        (c.note ? ' · ' + c.note.replace(/[<>&]/g, '') : '') + '</div></div>' +
+        '<div class="item-acts"><button class="icon-btn" data-copy="' + c.code + '" title="Copia">' + ICON_COPY + '</button>' +
+        '<button class="icon-btn" data-drop="' + c.code + '" title="Togli dalla lista">' + ICON_DEL + '</button></div>';
+      wrap.appendChild(row);
+    });
+    wrap.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () { copy(b.dataset.copy, 'Codice copiato'); });
+    });
+    wrap.querySelectorAll('[data-drop]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        Access.removeCode(b.dataset.drop);
+        renderCodes();
+        toast('Tolto dalla lista (il codice resta valido)');
+      });
+    });
+  }
+  function copy(text, msg) {
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(ok ? msg : 'Copia a mano: ' + text);
+      } catch (e) { toast('Copia a mano: ' + text); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg); }, fallback);
+    } else fallback();
+  }
+  qs('#new-code').addEventListener('click', function () {
+    Access.make().then(function (c) {
+      lastCode = c;
+      qs('#code-out').textContent = c;
+      Access.addCode(c, qs('#code-note').value.trim());
+      qs('#code-note').value = '';
+      renderCodes();
+      copy(c, 'Codice generato e copiato');
+    });
+  });
+  qs('#copy-code').addEventListener('click', function () {
+    if (!lastCode) { toast('Prima genera un codice'); return; }
+    copy(lastCode, 'Codice copiato');
+  });
+  qs('#copy-msg').addEventListener('click', function () {
+    if (!lastCode) { toast('Prima genera un codice'); return; }
+    copy(codeMsg(lastCode), 'Messaggio copiato');
+  });
+
+  renderPosts(); renderCourses(); resetPost(); resetCourse();
+}());
+</script>
+</body>
+</html>

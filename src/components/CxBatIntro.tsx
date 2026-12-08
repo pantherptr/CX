@@ -8,7 +8,7 @@ const BAT = '374,383 535,483 568,376 626,465 685,376 718,483 880,383 1100,688 97
  * site's green: bevelled wing planes with three light ridge lines, a bright green edge (no white, no black), and a sheen that sweeps
  * over it every few seconds. With a registered-mark circle under it.
  */
-function ChromeBat({ className = '' }: { className?: string }) {
+export function ChromeBat({ className = '' }: { className?: string }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const id = (n: string) => `${n}-${uid}`;
   return (

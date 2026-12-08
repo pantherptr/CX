@@ -24,8 +24,18 @@
       "autoPort": true
     },
     {
+      "name": "quote-auto",
+      "runtimeExecutable": "/Users/feqy/.local/node/bin/node",
+      "runtimeArgs": [
+        "/Users/feqy/Downloads/quote-auto/node_modules/next/dist/bin/next",
+        "dev",
+        "/Users/feqy/Downloads/quote-auto"
+      ],
+      "autoPort": true
+    },
+    {
       "name": "fase-zero",
-      "url": "https://fase-zero.vercel.app"
+      "url": "https://ptrpanthers.vercel.app"
     }
   ]
 }

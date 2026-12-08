@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="robots" content="noindex">
+<title>Area membri · Panthers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%2371c928' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 2.5c1.6 4.6 2.3 9.4 2 14.4'%2F%3E%3Cpath d='M11.4 1.6c1.9 5.3 2.7 10.9 2.4 16.8'%2F%3E%3Cpath d='M17.6 3.2c1.5 4.4 2.1 9 1.8 13.8'%2F%3E%3Cpath d='M3 20.4c3.4 2.1 7.4 2.8 11.4 2'%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="brand.css">
+<style>
+body { padding-bottom: 40px; }
+
+/* ── Top bar ── */
+.bar { position: sticky; top: 0; z-index: 20; margin-inline: -20px; padding-inline: 20px; background: rgba(10,10,10,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.who { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--acid); }
+.who-name { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.who-mail { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+@media (max-width: 560px) { .who-text { display: none; } }
+
+/* ── Tabs ── */
+nav.tabs { display: flex; gap: 4px; overflow-x: auto; margin-inline: -20px; padding: 0 20px; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+nav.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; position: relative; padding: 16px 14px; border: 0; background: transparent; color: var(--dim); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: color .2s; }
+.tab:hover { color: var(--muted); }
+.tab[aria-selected="true"] { color: var(--fg); }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; background: var(--metal); }
+
+/* ── Welcome ── */
+.hello { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; padding-block: 34px 26px; }
+.hello h1 { font-size: clamp(32px, 5.5vw, 48px); }
+.hello p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+
+/* ── Filters ── */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.chip { padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--dim); font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: border-color .2s, color .2s; }
+.chip:hover { color: var(--muted); }
+.chip[aria-pressed="true"] { border-color: var(--acid); color: var(--acid); }
+
+/* ── Post list ── */
+.posts { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.post { display: flex; flex-direction: column; gap: 12px; padding: 22px; min-width: 0; text-align: left; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; cursor: pointer; transition: border-color .2s, transform .2s, background .2s; }
+.post:hover { border-color: var(--dim); transform: translateY(-3px); background: var(--surface-2); }
+.post-head { display: flex; align-items: center; gap: 10px; }
+.cat { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border-radius: 3px; }
+.cat.idee { color: #8fc7ff; background: rgba(143,199,255,.12); }
+.cat.inv  { color: #71c928; background: rgba(217,183,122,.14); }
+.cat.opp  { color: #7fd3a4; background: rgba(127,211,164,.12); }
+.date { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--dim); white-space: nowrap; }
+.post h3 { font-size: 23px; }
+.post p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.new { width: 7px; height: 7px; border-radius: 50%; background: var(--acid); flex-shrink: 0; }
+
+/* ── Reader ── */
+.reader { max-width: 70ch; }
+.back { margin-bottom: 26px; }
+.reader h1 { font-size: clamp(32px, 5vw, 46px); margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 30px; }
+.body p { font-size: 17px; line-height: 1.7; color: var(--muted); }
+.body h2 { font-size: 26px; margin: 34px 0 12px; }
+.body ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); }
+.body li { margin-bottom: 8px; line-height: 1.6; }
+.body strong { color: var(--fg); }
+
+/* ── Courses ── */
+.courses { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.course { display: flex; flex-direction: column; gap: 14px; padding: 24px; min-width: 0; text-align: left; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; cursor: pointer; transition: border-color .2s, transform .2s, background .2s; }
+.course:hover { border-color: var(--dim); transform: translateY(-3px); background: var(--surface-2); }
+.course h3 { font-size: 26px; }
+.course p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.meter { height: 5px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--metal); transition: width .5s ease; }
+.course-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+
+.track { max-width: 760px; }
+.track-head { display: grid; gap: 10px; margin-bottom: 22px; }
+.lessons { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lesson-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px 20px; text-align: left; border: 0; background: var(--surface); color: inherit; font: inherit; cursor: pointer; transition: background .2s; }
+.lesson-row:hover { background: var(--surface-2); }
+.tick { width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line); color: var(--bg); }
+.lesson-row.done .tick { border-color: var(--acid); background: var(--acid); }
+.lesson-row.done .l-name { color: var(--dim); }
+.l-name { flex: 1; min-width: 0; font-weight: 700; font-size: 16px; line-height: 1.35; }
+.l-min { flex-shrink: 0; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+
+.video-box { aspect-ratio: 16 / 9; display: grid; place-items: center; gap: 10px; margin-bottom: 28px; border: 1px dashed var(--line); border-radius: 6px; background: var(--surface); color: var(--dim); text-align: center; padding: 20px; }
+.video-box p { margin: 0; font-size: 14px; max-width: 42ch; }
+.video-box iframe { width: 100%; height: 100%; border: 0; border-radius: 6px; }
+.lesson-foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--line); }
+
+/* ── Empty state ── */
+.empty { display: grid; justify-items: center; gap: 16px; padding: 70px 20px; text-align: center; border: 1px dashed var(--line); border-radius: 6px; }
+.empty h2 { font-size: 30px; }
+.empty p { margin: 0; max-width: 46ch; font-size: 15px; color: var(--muted); }
+
+/* ── Account ── */
+.rows { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; max-width: 620px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 20px; background: var(--surface); }
+.row dt { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.row dd { margin: 0; font-size: 16px; font-weight: 500; }
+
+/* ── Demo banner ── */
+.demo { display: flex; gap: 12px; align-items: flex-start; margin-block: 20px 0; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); border-radius: 4px; background: var(--surface); font-size: 14px; line-height: 1.5; color: var(--muted); }
+.demo svg { flex-shrink: 0; margin-top: 2px; color: var(--warn); }
+
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="inner bar-in">
+    <a href="index.html" class="logo" aria-label="Panthers">
+      <img src="img/ptr-wordmark.png" alt="PTR" width="900" height="656" decoding="async">
+    </a>
+    <div class="who">
+      <span class="pill live"><i class="dot"></i>Attivo</span>
+      <div class="avatar" id="initials" aria-hidden="true">—</div>
+      <div class="who-text">
+        <div class="who-name">Membro</div>
+        <div class="who-mail" id="member-mail">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner">
+  <nav class="tabs" role="tablist" aria-label="Sezioni">
+    <button class="tab" role="tab" data-view="archivio" aria-selected="true">Archivio</button>
+    <button class="tab" role="tab" data-view="corsi" aria-selected="false">Corsi</button>
+    <button class="tab" role="tab" data-view="chat" aria-selected="false">Chat</button>
+    <button class="tab" role="tab" data-view="account" aria-selected="false">Account</button>
+    <a class="tab" href="admin.html" style="text-decoration:none;display:flex;align-items:center">Pubblica ↗</a>
+  </nav>
+
+  <p class="demo">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"></path><path d="M12 17h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>
+    <span><b>Anteprima.</b> I contenuti qui sotto sono esempi scritti per farti vedere la struttura, non consigli veri. Quando colleghiamo Supabase li pubblichi tu e questi spariscono.</span>
+  </p>
+
+  <!-- ARCHIVIO -->
+  <section id="view-archivio">
+    <div class="hello">
+      <div>
+        <h1>Bentornato</h1>
+        <p id="count">—</p>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtra per categoria">
+      <button class="chip" data-cat="tutti" aria-pressed="true">Tutti</button>
+      <button class="chip" data-cat="idee" aria-pressed="false">Idee di business</button>
+      <button class="chip" data-cat="inv" aria-pressed="false">Investimenti</button>
+      <button class="chip" data-cat="opp" aria-pressed="false">Opportunità</button>
+    </div>
+
+    <div class="posts" id="posts"></div>
+  </section>
+
+  <!-- LETTURA -->
+  <section id="view-reader" class="reader" hidden>
+    <button class="btn-ghost back" id="back">← Archivio</button>
+    <h1 id="r-title">—</h1>
+    <div class="meta">
+      <span class="cat" id="r-cat">—</span>
+      <span class="mono" id="r-date">—</span>
+    </div>
+    <div class="body" id="r-body"></div>
+  </section>
+
+  <!-- CORSI -->
+  <section id="view-corsi" hidden>
+    <div class="hello"><div><h1>Corsi</h1><p id="c-count">—</p></div></div>
+    <div class="courses" id="course-list"></div>
+    <div class="empty" id="course-empty" hidden>
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8c8c8c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 8-4 8 4-8 4z"></path><path d="M4 7v7l8 4 8-4V7"></path><path d="M12 11v11"></path></svg>
+      <h2>Il primo corso sta arrivando</h2>
+      <p>Si parte da un corso solo, sull'argomento che i membri chiedono di più. Scrivi in chat cosa vuoi imparare per primo.</p>
+    </div>
+  </section>
+
+  <!-- DETTAGLIO CORSO -->
+  <section id="view-course" hidden>
+    <button class="btn-ghost back" id="course-back">← Corsi</button>
+    <div class="hello"><div><h1 id="cd-title">—</h1><p id="cd-summary">—</p></div></div>
+    <div class="track">
+      <div class="track-head">
+        <span class="mono" id="cd-progress">—</span>
+        <div class="meter"><span id="cd-bar"></span></div>
+      </div>
+      <ol class="lessons" id="cd-lessons"></ol>
+    </div>
+  </section>
+
+  <!-- LEZIONE -->
+  <section id="view-lesson" hidden class="reader">
+    <button class="btn-ghost back" id="lesson-back">← Lezioni</button>
+    <h1 id="l-title">—</h1>
+    <div class="meta"><span class="mono" id="l-meta">—</span></div>
+    <div id="l-video"></div>
+    <div class="body" id="l-body"></div>
+    <div class="lesson-foot">
+      <button class="btn" id="l-done">Segna come vista</button>
+      <button class="btn-ghost" id="l-next" hidden>Lezione successiva →</button>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="view-chat" hidden>
+    <div class="hello"><div><h1>Chat privata</h1><p>Le conversazioni dal vivo restano in chat, dove rispondo io.</p></div></div>
+    <div class="empty">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8c8c8c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      <h2>Entra nella chat</h2>
+      <p>Le conversazioni dal vivo sono su Telegram. Il bottone ti porta dritto da me.</p>
+      <a class="btn" href="https://t.me/PTRnational" target="_blank" rel="noopener">Apri la chat</a>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section id="view-account" hidden>
+    <div class="hello"><div><h1>Account</h1><p>Il tuo accesso.</p></div></div>
+    <dl class="rows">
+      <div class="row"><dt>Codice</dt><dd id="a-mail">—</dd></div>
+      <div class="row"><dt>Accesso</dt><dd><span class="pill live"><i class="dot"></i>Attivo</span></dd></div>
+      <div class="row"><dt>Entrato il</dt><dd id="a-next">—</dd></div>
+      <div class="row"><dt>Problemi</dt><dd><a class="btn-ghost" href="https://t.me/PTRnational" target="_blank" rel="noopener">Scrivimi su Telegram</a></dd></div>
+    </dl>
+    <p class="demo" style="max-width:620px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"></path><path d="M12 17h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>
+      <span>Il codice resta valido su questo dispositivo. Se esci, per rientrare ti serve di nuovo il codice.</span>
+    </p>
+    <p style="margin-top:22px"><button class="btn-ghost" id="logout">Esci</button></p>
+  </section>
+</div>
+
+<script src="access.js"></script>
+<script src="store.js"></script>
+<script>
+(function () {
+  Store.seed();
+  var qs = function (x) { return document.querySelector(x); };
+  var VIEWS = ['archivio', 'corsi', 'chat', 'account', 'reader', 'course', 'lesson'];
+  var TABS = ['archivio', 'corsi', 'chat', 'account'];
+  var filter = 'tutti';
+  var current = null;   // course being viewed
+
+  /* Si entra solo con un codice valido. Una sessione Supabase prenderà il posto di questo. */
+  if (!Access.guard()) return;
+  var pass = Access.current();
+  var code = Access.pretty(pass.code);
+
+  qs('#member-mail').textContent = code;
+  qs('#a-mail').textContent = code;
+  qs('#initials').textContent = code.slice(4, 6);
+
+  qs('#a-next').textContent = new Date(pass.at).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  function short(iso) { return new Date(iso + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }); }
+  function long(iso) { return new Date(iso + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+  function show(view) {
+    VIEWS.forEach(function (v) { qs('#view-' + v).hidden = v !== view; });
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.setAttribute('aria-selected', String(t.dataset.view === view));
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /* ── Archivio ── */
+  function renderPosts() {
+    var all = Store.listPosts();
+    var list = all.filter(function (p) { return filter === 'tutti' || p.cat === filter; });
+    qs('#count').textContent = list.length
+      ? plural(list.length, 'contenuto', 'contenuti') + (filter === 'tutti' ? " nell'archivio" : ' in ' + Store.CATS[filter].toLowerCase())
+      : 'Nessun contenuto in questa categoria';
+
+    var wrap = qs('#posts');
+    wrap.textContent = '';
+    list.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'post';
+
+      var head = document.createElement('div');
+      head.className = 'post-head';
+      var cat = document.createElement('span');
+      cat.className = 'cat ' + p.cat;
+      cat.textContent = Store.CATS[p.cat] || p.cat;
+      head.appendChild(cat);
+      var date = document.createElement('span');
+      date.className = 'date';
+      date.textContent = short(p.date);
+      head.appendChild(date);
+
+      var h = document.createElement('h3'); h.textContent = p.title;
+      var ex = document.createElement('p'); ex.textContent = p.excerpt;
+
+      b.append(head, h, ex);
+      b.addEventListener('click', function () { openPost(p.id); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function openPost(id) {
+    var p = Store.getPost(id);
+    if (!p) return;
+    qs('#r-title').textContent = p.title;
+    var cat = qs('#r-cat');
+    cat.className = 'cat ' + p.cat;
+    cat.textContent = Store.CATS[p.cat] || p.cat;
+    qs('#r-date').textContent = long(p.date);
+    qs('#r-body').innerHTML = Store.toHtml(p.body);
+    show('reader');
+  }
+
+  /* ── Corsi ── */
+  function renderCourses() {
+    var list = Store.listCourses();
+    qs('#course-empty').hidden = list.length > 0;
+    qs('#c-count').textContent = list.length
+      ? plural(list.length, 'corso disponibile', 'corsi disponibili')
+      : 'Lezioni ordinate, con l\'avanzamento di quello che hai già visto.';
+
+    var wrap = qs('#course-list');
+    wrap.textContent = '';
+    list.forEach(function (c) {
+      var pr = Store.courseProgress(c);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'course';
+
+      var h = document.createElement('h3'); h.textContent = c.title;
+      var p = document.createElement('p'); p.textContent = c.summary;
+
+      var meter = document.createElement('div');
+      meter.className = 'meter';
+      var bar = document.createElement('span');
+      bar.style.width = pr.pct + '%';
+      meter.appendChild(bar);
+
+      var foot = document.createElement('div');
+      foot.className = 'course-foot';
+      var left = document.createElement('span');
+      left.textContent = plural(pr.total, 'lezione', 'lezioni');
+      var right = document.createElement('span');
+      right.textContent = pr.done + '/' + pr.total + ' viste';
+      foot.append(left, right);
+
+      b.append(h, p, meter, foot);
+      b.addEventListener('click', function () { openCourse(c.id); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function openCourse(id) {
+    var c = Store.getCourse(id);
+    if (!c) return;
+    current = c;
+    qs('#cd-title').textContent = c.title;
+    qs('#cd-summary').textContent = c.summary;
+    renderLessonList();
+    show('course');
+  }
+
+  function renderLessonList() {
+    if (!current) return;
+    var pr = Store.courseProgress(current);
+    qs('#cd-progress').textContent = pr.done + ' di ' + pr.total + ' lezioni viste';
+    qs('#cd-bar').style.width = pr.pct + '%';
+
+    var wrap = qs('#cd-lessons');
+    wrap.textContent = '';
+    (current.lessons || []).forEach(function (l, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lesson-row' + (Store.isDone(l.id) ? ' done' : '');
+
+      var tick = document.createElement('span');
+      tick.className = 'tick';
+      tick.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg>';
+
+      var name = document.createElement('span');
+      name.className = 'l-name';
+      name.textContent = (i + 1) + '. ' + l.title;
+
+      var min = document.createElement('span');
+      min.className = 'l-min';
+      min.textContent = l.minutes ? l.minutes + ' min' : '';
+
+      b.append(tick, name, min);
+      b.addEventListener('click', function () { openLesson(i); });
+      li.appendChild(b);
+      wrap.appendChild(li);
+    });
+  }
+
+  function openLesson(index) {
+    if (!current) return;
+    var lessons = current.lessons || [];
+    var l = lessons[index];
+    if (!l) return;
+
+    qs('#l-title').textContent = l.title;
+    qs('#l-meta').textContent = 'Lezione ' + (index + 1) + ' di ' + lessons.length + (l.minutes ? ' · ' + l.minutes + ' min' : '');
+
+    var box = qs('#l-video');
+    box.textContent = '';
+    var frame = document.createElement('div');
+    frame.className = 'video-box';
+    if (l.video) {
+      var f = document.createElement('iframe');
+      f.src = l.video;
+      f.title = l.title;
+      f.loading = 'lazy';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.appendChild(f);
+    } else {
+      var icon = document.createElement('div');
+      icon.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg>';
+      var txt = document.createElement('p');
+      txt.textContent = 'Il video di questa lezione non è ancora caricato.';
+      frame.append(icon, txt);
+    }
+    box.appendChild(frame);
+
+    qs('#l-body').innerHTML = Store.toHtml(l.body);
+
+    var done = Store.isDone(l.id);
+    var btn = qs('#l-done');
+    btn.textContent = done ? 'Vista ✓  Annulla' : 'Segna come vista';
+    btn.onclick = function () {
+      Store.setDone(l.id, !Store.isDone(l.id));
+      renderLessonList();
+      renderCourses();
+      openLesson(index);
+    };
+
+    var nextBtn = qs('#l-next');
+    nextBtn.hidden = index + 1 >= lessons.length;
+    nextBtn.onclick = function () { openLesson(index + 1); };
+
+    show('lesson');
+  }
+
+  /* ── Wiring ── */
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (t.dataset.view === 'corsi') renderCourses();
+      if (t.dataset.view === 'archivio') renderPosts();
+      show(t.dataset.view);
+    });
+  });
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      filter = c.dataset.cat;
+      document.querySelectorAll('.chip').forEach(function (o) {
+        o.setAttribute('aria-pressed', String(o === c));
+      });
+      renderPosts();
+    });
+  });
+  qs('#back').addEventListener('click', function () { show('archivio'); });
+  qs('#course-back').addEventListener('click', function () { renderCourses(); show('corsi'); });
+  qs('#lesson-back').addEventListener('click', function () { renderLessonList(); show('course'); });
+  qs('#logout').addEventListener('click', function () {
+    Access.revoke();
+    location.href = 'login.html';
+  });
+  document.querySelectorAll('[data-portal]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); });
+  });
+
+  renderPosts();
+  renderCourses();
+}());
+</script>
+</body>
+</html>
