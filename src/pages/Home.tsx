@@ -30,18 +30,15 @@ import { useLocale } from '../lib/i18n';
 const StickySteps = lazy(() => import('../components/StickySteps'));
 
 
-/** The hero words, one letter at a time: each letter rises into place in sequence when the page opens, then
- *  a slow, small wave passes through them now and then. Each letter paints its own copy of the heading's
- *  gradient (a parent's clipped gradient would vanish behind transformed children). Purely visual — the
- *  full phrase is kept for screen readers by the caller. */
-function Letters({ text, from = 0, light = false, breathe = false }: { text: string; from?: number; light?: boolean; breathe?: boolean }) {
+/** The hero words, one letter at a time: each letter rises into place in sequence when the page opens.
+ *  Plain text, solid color (inherited from the heading) — no per-letter gradient or glow. Purely visual —
+ *  the full phrase is kept for screen readers by the caller. */
+function Letters({ text, from = 0 }: { text: string; from?: number }) {
   return (
     <>
       {Array.from(text).map((ch, i) =>
         ch === ' ' ? ' ' : (
-          <span key={i} aria-hidden="true" className="hero-letter" style={{ ['--i' as string]: from + i }}>
-            <span className={`hero-glyph${light ? ' hero-lit' : ''}${breathe ? ' hero-breathe' : ''}`} data-ch={ch}>{ch}</span>
-          </span>
+          <span key={i} aria-hidden="true" className="hero-letter" style={{ ['--i' as string]: from + i }}>{ch}</span>
         ),
       )}
     </>
@@ -182,10 +179,11 @@ export default function Home() {
 
   return (
     <div>
-      {/* ================= HERO — big type behind a cut-out car =================
-          The photo style: huge italic words sit behind the car and the car breaks out in front of
-          them (the cut-out is public/hero-car.webp). The section still pulls itself up under the
-          sticky header by the same amount as before (see Navbar), so nothing else shifts. */}
+      {/* ================= HERO — calm type behind a cut-out car =================
+          Solid, upright display type (no skew, no gradient-clip) sits behind the car, which
+          breaks out in front of it (the cut-out is public/hero-car.webp). The section still pulls
+          itself up under the sticky header by the same amount as before (see Navbar), so nothing
+          else shifts. */}
       <section className="relative isolate -mt-[calc(4rem+env(safe-area-inset-top,0px))] overflow-hidden">
         <div
           aria-hidden
@@ -199,27 +197,21 @@ export default function Home() {
             <div ref={stageRef} className="relative mx-auto aspect-[1/1.04] w-full select-none sm:aspect-[16/8]">
               <FitHeading
                 as="h1"
-                max={200}
-                className="hero-par-up absolute inset-x-0 top-[3%] -skew-x-[9deg] text-center font-display font-black uppercase leading-[0.84] tracking-[-0.045em] text-transparent text-[18.5vw]"
-                style={{
-                  ['--hero-grad' as string]: 'linear-gradient(180deg, #5cf58c 0%, #1fe563 28%, #00a63e 62%, #006a28 100%)',
-                }}
+                max={160}
+                className="hero-par-up absolute inset-x-0 top-[3%] text-center font-display font-black uppercase leading-[0.84] tracking-[-0.03em] text-ink text-[14.5vw]"
               >
-                <span className="sr-only">{t('I own the keys')}</span>
-                <span className="block sm:hidden"><Letters text={t('I own')} light /><br /><Letters text={t('the keys')} from={t('I own').length} light /></span>
-                <span data-fit className="hidden whitespace-nowrap sm:inline-block"><Letters text={t('I own the keys')} light /></span>
+                <span className="sr-only">{t('Premium cars. Real local hosts.')}</span>
+                <span className="block sm:hidden"><Letters text={t('Premium')} /><br /><Letters text={t('cars.')} from={t('Premium').length} /></span>
+                <span data-fit className="hidden whitespace-nowrap sm:inline-block"><Letters text={t('Premium cars.')} /></span>
               </FitHeading>
               <FitHeading
                 as="p"
                 ariaHidden
-                max={170}
-                className="hero-par-down absolute inset-x-0 bottom-[0%] -skew-x-[9deg] text-center font-display font-black uppercase leading-[0.84] tracking-[-0.045em] text-transparent text-[19.5vw]"
-                style={{
-                  ['--hero-grad' as string]: 'linear-gradient(180deg, var(--hero-ghost-a) 0%, var(--hero-ghost-b) 55%, var(--hero-ghost-c) 100%)',
-                }}
+                max={140}
+                className="hero-par-down absolute inset-x-0 bottom-[0%] text-center font-display font-bold uppercase leading-[0.84] tracking-[-0.03em] text-ink-soft text-[12.5vw]"
               >
-                <span className="block sm:hidden"><Letters text={t('to your')} from={14} breathe /><br /><Letters text={t('heart.')} from={14 + t('to your').length} breathe /></span>
-                <span data-fit className="hidden whitespace-nowrap sm:inline-block"><Letters text={t('to your heart.')} from={14} breathe /></span>
+                <span className="block sm:hidden"><Letters text={t('Real local')} from={14} /><br /><Letters text={t('hosts.')} from={14 + t('Real local').length} /></span>
+                <span data-fit className="hidden whitespace-nowrap sm:inline-block"><Letters text={t('Real local hosts.')} from={14} /></span>
               </FitHeading>
 
               {/* A soft pool of green light behind the car (no rings), so it stands in a place */}
