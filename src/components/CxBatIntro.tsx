@@ -1,12 +1,11 @@
-import { useEffect, useId, useState } from 'react';
-import { CxWordmark } from './CxWordmark';
+import { useId } from 'react';
 
 const BAT = '374,383 535,483 568,376 626,465 685,376 718,483 880,383 1100,688 972,626 894,703 794,628 625,850 457,628 355,703 278,626 148,688';
 
 /**
  * The CX bat in polished green metal — the same treatment as the team's chrome-gold bat in SIGNAL, in the
- * site's green: bevelled wing planes with three light ridge lines, a bright green edge (no white, no black), and a sheen that sweeps
- * over it every few seconds. With a registered-mark circle under it.
+ * site's green: bevelled wing planes with three light ridge lines, a bright green edge (no white, no black).
+ * With a registered-mark circle under it. (The sweeping sheen is switched off site-wide in index.css.)
  */
 export function ChromeBat({ className = '' }: { className?: string }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -51,33 +50,14 @@ export function ChromeBat({ className = '' }: { className?: string }) {
   );
 }
 
-const BAT_MS = 3000;
-const WORD_MS = 4500;
-
 /**
- * The logo, in a loop: the green-chrome bat (with the ® circle beside it) for a few seconds, then the CX wordmark,
- * then the bat again, and so on. With "reduce motion" it stays on the wordmark.
+ * The logo: the green-chrome bat, with the ® circle beside it. Static — it used to loop into the CX
+ * wordmark every few seconds; the owner asked for a calmer, "serious" site, so it just sits still now.
  */
 export function CxBatIntro({ className = '' }: { className?: string }) {
-  const still = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const [phase, setPhase] = useState<'bat' | 'word'>(still ? 'word' : 'bat');
-
-  useEffect(() => {
-    if (still) return;
-    const id = window.setTimeout(() => setPhase((p) => (p === 'bat' ? 'word' : 'bat')), phase === 'bat' ? BAT_MS : WORD_MS);
-    return () => window.clearTimeout(id);
-  }, [phase, still]);
-
   return (
     <span className={`relative inline-grid place-items-center ${className}`}>
-      {/* the wordmark always takes its place (so nothing moves); it is simply invisible while the bat shows */}
-      <CxWordmark
-        title="CX"
-        className={`col-start-1 row-start-1 h-full w-auto text-ink transition-opacity duration-500 ${phase === 'word' ? 'opacity-100' : 'opacity-0'}`}
-      />
-      <ChromeBat
-        className={`col-start-1 row-start-1 h-full w-auto text-ink transition-[opacity,transform] duration-500 ${phase === 'bat' ? 'scale-100 opacity-100' : 'pointer-events-none scale-90 opacity-0'}`}
-      />
+      <ChromeBat className="col-start-1 row-start-1 h-full w-auto text-ink" />
     </span>
   );
 }

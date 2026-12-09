@@ -2870,3 +2870,27 @@ html[data-theme='dark'] .cx-install-card {
 /* Skip link: first thing a keyboard / screen-reader user reaches */
 .skip-link { position: fixed; left: 12px; top: -64px; z-index: 300; padding: 10px 16px; border-radius: 12px; background: #0a0d0b; color: #fff; font-weight: 600; transition: top 0.15s ease; }
 .skip-link:focus { top: calc(env(safe-area-inset-top, 0px) + 10px); }
+
+/* ======================================================================
+   Sito serio: le animazioni ambientali che si muovono da sole (sfondi,
+   mascotte, bagliori) sono spente, ovunque, non solo con "riduci movimento".
+   Rimangono: spinner di caricamento, caroselli/marquee, caret di digitazione,
+   indicatori legati a uno stato reale (microfono attivo, pin sulla mappa).
+   ====================================================================== */
+.cx-chrome-sheen,
+.x-orb__glow, .x-orb__gloss, .x-orb__spark,
+.x-orb__blob--a, .x-orb__blob--b, .x-orb__blob--c, .x-orb__blob--d,
+.x-logo__eyes, .x-logo--active .x-logo__eyes,
+.x-car__eyes, .x-car--active .x-car__eyes,
+.bat-flap, .rbat-wing--l, .rbat-wing--r, .rbat-beat,
+.fs-bat, .fs-float,
+.hero-lit::after, .hero-breathe::after,
+.vehicle-art-sparkle,
+.cx-bloom, .s-breathe, .spotlight-drift,
+.animate-float, .animate-float-slow,
+.signalbar-glint-a, .signalbar-glint-b,
+.cxs-glint-a, .cxs-glint-b,
+.auth-aurora,
+.signal-float, .signal-bg__item, .signal-marks, .signal-doodle {
+  animation: none !important;
+}
