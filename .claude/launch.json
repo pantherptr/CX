@@ -36,6 +36,16 @@
     {
       "name": "fase-zero",
       "url": "https://ptrpanthers.vercel.app"
+    },
+    {
+      "name": "fase-zero-local",
+      "runtimeExecutable": "/Users/feqy/.local/node/bin/node",
+      "runtimeArgs": [
+        "/Users/feqy/Downloads/velora/scripts/fase-zero-static.cjs",
+        "/Users/feqy/Downloads/velora/fase-zero",
+        "4310"
+      ],
+      "port": 4310
     }
   ]
 }

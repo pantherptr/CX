@@ -5,73 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="robots" content="noindex">
-<title>Accedi · Panthers</title>
+<title>Accedi · PTR</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%2371c928' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 2.5c1.6 4.6 2.3 9.4 2 14.4'%2F%3E%3Cpath d='M11.4 1.6c1.9 5.3 2.7 10.9 2.4 16.8'%2F%3E%3Cpath d='M17.6 3.2c1.5 4.4 2.1 9 1.8 13.8'%2F%3E%3Cpath d='M3 20.4c3.4 2.1 7.4 2.8 11.4 2'%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="brand.css">
 <style>
-body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; }
+body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; overflow-x: hidden; }
+
+/* fondo: bagliore verde + pelliccia, fermi (niente animazioni di sfondo) */
+body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; }
+body::before { background:
+  radial-gradient(60% 45% at 50% -8%, rgba(113,201,40,.13), transparent 70%),
+  radial-gradient(70% 50% at 50% 112%, rgba(113,201,40,.05), transparent 70%); }
+body::after {
+  background: url("img/fur.webp") center / cover no-repeat;
+  opacity: .12; mix-blend-mode: luminosity;
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 10%, transparent 72%);
+}
 
 .top { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; }
 
-main { display: grid; place-items: center; padding-block: 24px 64px; }
+main { display: grid; place-items: center; padding-block: 16px 56px; }
 
+/* ── la porta ── */
 .card {
-  width: 100%; max-width: 440px;
-  padding: 36px 30px 30px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  position: relative;
+  width: 100%; max-width: 452px;
+  padding: 34px 28px 28px;
+  background: linear-gradient(180deg, #151515 0%, #101010 100%);
+  border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 30px 80px -30px #000, inset 0 1px 0 rgba(255,255,255,.04);
+  position: relative; overflow: hidden;
 }
-.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--metal); border-radius: 6px 6px 0 0; }
-
-.card h1 { font-size: 40px; margin-bottom: 10px; }
-.sub { margin: 0 0 28px; font-size: 15px; line-height: 1.55; color: var(--muted); }
-
-form { display: grid; gap: 18px; }
-.btn { width: 100%; }
-
-#code {
-  width: 100%; font-family: var(--mono); font-size: 26px; font-weight: 700;
-  letter-spacing: .16em; text-align: center; text-transform: uppercase;
-  padding: 18px 12px; color: var(--fg);
-  background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--metal); }
+/* passata di luce, una volta sola quando la pagina apre */
+.card::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(113,201,40,.16), transparent);
+  transform: translateY(-120px); animation: sweep 1.5s .15s ease-out forwards;
 }
-#code::placeholder { color: #3a3a3a; letter-spacing: .16em; }
-#code:focus { outline: none; border-color: var(--acid); box-shadow: 0 0 0 3px rgba(113,201,40,.18); }
-.bad #code { border-color: #c0392b; animation: shake .32s; }
-@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
-.err { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #e05c4b; }
-.tg {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  width: 100%; padding: 15px 18px; text-align: center;
-  font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: .04em; text-transform: uppercase;
-  color: var(--fg); background: transparent; border: 1px solid var(--dim); border-radius: 6px;
-  transition: border-color .2s, background .2s, color .2s;
-}
-.tg:hover { border-color: var(--acid); color: var(--acid); background: rgba(113,201,40,.06); }
-.ok { display: grid; place-items: center; gap: 14px; text-align: center; padding-block: 10px; }
-.ok .ring { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
-  color: var(--on-acid); background: var(--metal); }
+@keyframes sweep { to { transform: translateY(520px); opacity: 0; } }
 
-.sep { display: flex; align-items: center; gap: 14px; margin: 26px 0 20px; color: var(--dim); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+/* angoli: ticchette acide */
+.corner { position: absolute; width: 13px; height: 13px; border: 1.5px solid var(--acid); opacity: .5; }
+.corner.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.corner.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.corner.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+.corner.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+
+.kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 0 4px rgba(113,201,40,.16); }
+
+.card h1 { font-size: clamp(34px, 9vw, 44px); margin-bottom: 9px; }
+.sub { margin: 0 0 24px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.sub b { color: var(--fg); }
+
+/* ── celle del codice ── */
+.lbl { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 9px;
+  font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.lbl em { font-style: normal; color: #5f5f5f; letter-spacing: .1em; }
+
+.cells { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.grp { display: flex; gap: 6px; flex: 1; min-width: 0; }
+.dash { flex: 0 0 auto; width: 9px; height: 1.5px; background: var(--line); }
+
+.cell {
+  flex: 1 1 0; min-width: 0; width: auto; height: 58px; padding: 0;
+  font-family: var(--mono); font-size: clamp(16px, 5.4vw, 22px); font-weight: 700;
+  text-align: center; text-transform: uppercase; color: var(--fg); caret-color: var(--acid);
+  background: #0b0b0b; border: 1px solid var(--line); border-radius: 5px;
+  transition: border-color .18s, background .18s, box-shadow .18s, transform .18s;
+}
+.cell::placeholder { color: #2f2f2f; }
+.cell.on { border-color: #41681f; background: #0d1207; }
+.cell:focus { outline: none; border-color: var(--acid); background: #0e1508; box-shadow: 0 0 0 3px rgba(113,201,40,.15); }
+
+/* errore */
+.bad .cell { border-color: #8e3326; background: #150a08; }
+.bad .cells { animation: shake .34s; }
+@keyframes shake { 25% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-3px); } }
+
+/* codice accettato: le celle si accendono una dopo l'altra */
+.good .cell { border-color: var(--acid); background: #10200a; box-shadow: 0 0 0 3px rgba(113,201,40,.12); }
+.good .cell:nth-child(2) { transition-delay: .05s; }
+.good .cell:nth-child(3) { transition-delay: .1s; }
+.good .cell:nth-child(4) { transition-delay: .15s; }
+.good .grp:last-child .cell:nth-child(1) { transition-delay: .2s; }
+.good .grp:last-child .cell:nth-child(2) { transition-delay: .25s; }
+.good .grp:last-child .cell:nth-child(3) { transition-delay: .3s; }
+.good .grp:last-child .cell:nth-child(4) { transition-delay: .35s; }
+
+.msg { display: flex; align-items: center; gap: 8px; margin: 11px 0 0; min-height: 16px;
+  font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #e05c4b; }
+
+form { display: grid; gap: 0; }
+.btn { width: 100%; margin-top: 15px; }
+
+/* ── seconda porta: Telegram ── */
+.sep { display: flex; align-items: center; gap: 13px; margin: 24px 0 16px; color: var(--dim);
+  font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .sep::before, .sep::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-.foot-note { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); text-align: center; }
-.foot-note a { color: var(--acid); }
+.tg {
+  display: flex; align-items: center; gap: 13px; width: 100%; padding: 14px 16px;
+  color: var(--fg); background: #0e0e0e; border: 1px solid var(--line); border-radius: 6px;
+  text-decoration: none; transition: border-color .2s, background .2s;
+}
+.tg:hover { border-color: var(--acid); background: #0f1409; color: var(--fg); }
+.tg .ico { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  color: var(--on-acid); background: var(--metal); }
+.tg .txt { flex: 1; min-width: 0; }
+.tg .t { display: block; font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; }
+.tg .s { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.tg .arw { flex: 0 0 auto; color: var(--dim); transition: transform .2s, color .2s; }
+.tg:hover .arw { transform: translateX(4px); color: var(--acid); }
 
-footer { padding-block: 20px 32px; font-size: 12px; color: var(--dim); text-align: center; }
+.foot-note { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--dim); text-align: center; }
+
+/* ── dentro ── */
+.ok { display: grid; place-items: center; gap: 14px; text-align: center; padding-block: 18px 6px; }
+.ok .ring { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--on-acid); background: var(--metal); box-shadow: 0 0 0 8px rgba(113,201,40,.1); }
+
+footer { padding-block: 18px 30px; font-size: 12px; color: var(--dim); text-align: center; }
 footer a { color: var(--dim); }
 
 [hidden] { display: none !important; }
+
+@media (max-width: 400px) {
+  .card { padding: 28px 18px 22px; }
+  .cell { height: 52px; }
+  .cells, .grp { gap: 5px; }
+}
 </style>
 </head>
 <body>
 
 <div class="inner">
   <header class="top">
-    <a href="index.html" class="logo" aria-label="Panthers">
+    <a href="index.html" class="logo" aria-label="PTR">
       <img src="img/ptr-wordmark.png" alt="PTR" width="900" height="656" decoding="async">
     </a>
     <a href="index.html" class="btn-ghost">← Sito</a>
@@ -79,27 +151,62 @@ footer a { color: var(--dim); }
 </div>
 
 <main>
-  <div class="card">
-    <p class="kicker">Area membri</p>
+  <div class="card" id="card">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
 
     <div id="step-code">
+      <p class="kicker"><i class="dot"></i>Porta chiusa</p>
       <h1>Il tuo codice</h1>
-      <p class="sub">Niente email, niente password. Si entra solo con il codice che ti do io.</p>
+      <p class="sub">Niente email, niente password. <b>Si entra solo col codice che ti do io.</b></p>
 
       <form id="form" novalidate autocomplete="off">
-        <input id="code" name="code" type="text" inputmode="latin" autocapitalize="characters"
-               spellcheck="false" autocomplete="one-time-code" maxlength="14"
-               placeholder="PTR-••••-••••" aria-label="Codice di accesso" required>
-        <p class="err" id="err" hidden>Codice non valido.</p>
+        <div class="lbl"><span>Codice</span><em>PTR-••••-••••</em></div>
+
+        <div class="cells" id="cells" aria-label="Codice di accesso" role="group">
+          <div class="grp">
+            <input class="cell" type="text" size="1" inputmode="text" autocapitalize="characters" spellcheck="false"
+                   autocomplete="one-time-code" maxlength="1" placeholder="•" aria-label="Carattere 1">
+            <input class="cell" type="text" size="1" inputmode="text" autocapitalize="characters" spellcheck="false"
+                   autocomplete="off" maxlength="1" placeholder="•" aria-label="Carattere 2">
+            <input class="cell" type="text" size="1" inputmode="text" autocapitalize="characters" spellcheck="false"
+                   autocomplete="off" maxlength="1" placeholder="•" aria-label="Carattere 3">
+            <input class="cell" type="text" size="1" inputmode="text" autocapitalize="characters" spellcheck="false"
+                   autocomplete="off" maxlength="1" placeholder="•" aria-label="Carattere 4">
+          </div>
+          <span class="dash" aria-hidden="true"></span>
+          <div class="grp">
+            <input class="cell" type="text" size="1" inputmode="text" autocapitalize="characters" spellcheck="false"
+                   autocomplete="off" maxlength="1" placeholder="•" aria-label="Carattere 5">
+            <input class="cell" type="text" size="1" inputmode="text" autocapitalize="characters" spellcheck="false"
+                   autocomplete="off" maxlength="1" placeholder="•" aria-label="Carattere 6">
+            <input class="cell" type="text" size="1" inputmode="text" autocapitalize="characters" spellcheck="false"
+                   autocomplete="off" maxlength="1" placeholder="•" aria-label="Carattere 7">
+            <input class="cell" type="text" size="1" inputmode="text" autocapitalize="characters" spellcheck="false"
+                   autocomplete="off" maxlength="1" placeholder="•" aria-label="Carattere 8">
+          </div>
+        </div>
+
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
         <button type="submit" class="btn" id="enter">Entra</button>
       </form>
 
       <div class="sep">Non ce l'hai?</div>
+
       <a class="tg" href="https://t.me/PTRnational" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.9 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7L18.3 6c.4-.3-.1-.5-.6-.2L7.1 12.4l-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.2 1.5z"></path></svg>
-        <span>Richiedi il tuo codice</span>
+        <span class="ico">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.9 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7L18.3 6c.4-.3-.1-.5-.6-.2L7.1 12.4l-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.2 1.5z"></path></svg>
+        </span>
+        <span class="txt">
+          <span class="t">Richiedi il tuo codice</span>
+          <span class="s">Scrivimi su Telegram. Rispondo io.</span>
+        </span>
+        <span class="arw" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"></path></svg>
+        </span>
       </a>
-      <p class="foot-note" style="margin-top:14px">Mi scrivi. Il codice non è gratis.</p>
+
+      <p class="foot-note">Mi scrivi. Il codice non è gratis.</p>
     </div>
 
     <div id="step-ok" hidden>
@@ -115,30 +222,117 @@ footer a { color: var(--dim); }
 </main>
 
 <footer>
-  <p>© 2026 Panthers · <a href="index.html">Torna al sito</a></p>
+  <p>© 2026 PTR · <a href="index.html">Torna al sito</a></p>
 </footer>
 
 <script src="access.js"></script>
 <script>
 (function () {
   var form = document.getElementById('form');
-  var input = document.getElementById('code');
-  var err = document.getElementById('err');
+  var wrap = document.getElementById('cells');
+  var cells = [].slice.call(wrap.querySelectorAll('.cell'));
+  var msg = document.getElementById('msg');
   var btn = document.getElementById('enter');
-  var card = document.querySelector('.card');
+  var card = document.getElementById('card');
   var stepCode = document.getElementById('step-code');
   var stepOk = document.getElementById('step-ok');
-  var tries = 0, lockUntil = 0, tick = 0;
+  var tries = 0, lockUntil = 0, tick = 0, busy = false;
 
   /* già dentro: non chiedere di nuovo */
   if (Access.current()) { location.replace('area.html'); return; }
 
-  function fail(msg) {
-    err.textContent = msg;
-    err.hidden = false;
-    card.classList.add('bad');
-    setTimeout(function () { card.classList.remove('bad'); }, 340);
+  function value() {
+    return cells.map(function (c) { return c.value; }).join('');
   }
+  function paint() {
+    cells.forEach(function (c) { c.dataset.v = c.value; c.classList.toggle('on', !!c.value); });
+  }
+  function nextFree(from) {
+    for (var j = from; j < cells.length; j++) if (!cells[j].value) return j;
+    return cells.length;
+  }
+  function clearMsg() {
+    msg.textContent = '';
+    card.classList.remove('bad');
+  }
+  function fail(text) {
+    msg.textContent = text;
+    card.classList.add('bad');
+    setTimeout(function () { card.classList.remove('bad'); }, 360);
+  }
+  function focusFirstEmpty() {
+    for (var i = 0; i < cells.length; i++) if (!cells[i].value) { cells[i].focus(); return; }
+    cells[cells.length - 1].focus();
+  }
+  function fill(chars, from) {
+    var i = from || 0, k = 0;
+    for (; i < cells.length && k < chars.length; i++, k++) cells[i].value = chars.charAt(k);
+    paint();
+    return i;
+  }
+  function clean(raw) {
+    raw = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    return raw.indexOf('PTR') === 0 ? raw.slice(3) : raw;
+  }
+
+  /* un carattere per cella, avanza da sola */
+  cells.forEach(function (cell, i) {
+    cell.addEventListener('input', function () {
+      var prev = cell.dataset.v || '';
+      var raw = cell.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      clearMsg();
+      if (!raw) { cell.value = ''; paint(); return; }
+
+      if (raw.length === 1) {
+        /* un carattere: sta qui, e passo alla prossima */
+        cell.value = raw;
+        paint();
+        if (i < cells.length - 1) cells[i + 1].focus();
+      } else {
+        /* più caratteri insieme: codice incollato, autofill, o chi scrive
+           più veloce di quanto il fuoco si sposti. Li spalmo sulle celle libere. */
+        var rest = raw;
+        if (prev) { rest = rest.replace(prev, ''); cell.value = prev; }
+        else { cell.value = ''; }
+        rest = clean(rest);
+        var start = prev ? nextFree(i + 1) : i;
+        var next = fill(rest, start);
+        (cells[next] || cells[cells.length - 1]).focus();
+      }
+      if (value().length === cells.length) submit();
+    });
+
+    cell.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace') {
+        if (cell.value) { cell.value = ''; paint(); clearMsg(); e.preventDefault(); return; }
+        if (i > 0) { cells[i - 1].value = ''; cells[i - 1].focus(); paint(); clearMsg(); e.preventDefault(); }
+        return;
+      }
+      if (e.key === 'ArrowLeft' && i > 0) { cells[i - 1].focus(); e.preventDefault(); return; }
+      if (e.key === 'ArrowRight' && i < cells.length - 1) { cells[i + 1].focus(); e.preventDefault(); return; }
+      if (e.key === 'Enter') { e.preventDefault(); submit(); return; }
+    });
+
+    cell.addEventListener('focus', function () { cell.select(); });
+
+    cell.addEventListener('paste', function (e) {
+      e.preventDefault();
+      var txt = (e.clipboardData || window.clipboardData).getData('text') || '';
+      var raw = clean(txt);
+      if (!raw) return;
+      clearMsg();
+      var next = fill(raw.slice(0, cells.length - i), i);
+      if (next < cells.length) cells[next].focus(); else cells[cells.length - 1].focus();
+      if (value().length === cells.length) submit();
+    });
+  });
+
+  /* clic sulle celle vuote: porta dove si scrive */
+  wrap.addEventListener('mousedown', function (e) {
+    if (e.target === wrap || e.target.classList.contains('grp') || e.target.classList.contains('dash')) {
+      e.preventDefault(); focusFirstEmpty();
+    }
+  });
 
   function lock() {
     clearInterval(tick);
@@ -148,8 +342,9 @@ footer a { color: var(--dim); }
         clearInterval(tick);
         btn.disabled = false;
         btn.textContent = 'Entra';
-        err.hidden = true;
         tries = 0;
+        clearMsg();
+        focusFirstEmpty();
         return;
       }
       btn.disabled = true;
@@ -157,50 +352,52 @@ footer a { color: var(--dim); }
     }, 250);
   }
 
-  /* PTR-XXXX-XXXX mentre scrivi */
-  input.addEventListener('input', function () {
-    var raw = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (raw.indexOf('PTR') === 0) raw = raw.slice(3);
-    raw = raw.slice(0, 8);
-    var out = 'PTR';
-    if (raw.length) out += '-' + raw.slice(0, 4);
-    if (raw.length > 4) out += '-' + raw.slice(4);
-    input.value = raw.length ? out : '';
-    err.hidden = true;
-  });
+  function submit() {
+    if (busy || Date.now() < lockUntil) return;
+    var code = value();
+    if (code.length < cells.length) { focusFirstEmpty(); return; }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (Date.now() < lockUntil) return;
-    var value = input.value;
-    if (!value) { input.focus(); return; }
-
+    busy = true;
     btn.disabled = true;
-    Access.check(value).then(function (ok) {
+    btn.textContent = 'Controllo…';
+
+    Access.check(code).then(function (ok) {
       if (ok) {
-        Access.grant(value);
-        stepCode.hidden = true;
-        stepOk.hidden = false;
-        setTimeout(function () { location.href = 'area.html'; }, 900);
+        card.classList.add('good');
+        btn.textContent = 'Aperta';
+        Access.grant(code);
+        setTimeout(function () {
+          stepCode.hidden = true;
+          stepOk.hidden = false;
+        }, 520);
+        setTimeout(function () { location.href = 'area.html'; }, 1400);
         return;
       }
+      busy = false;
       btn.disabled = false;
+      btn.textContent = 'Entra';
       tries++;
       if (tries >= 5) {
         lockUntil = Date.now() + 60000;
         fail('Troppi tentativi.');
         lock();
       } else {
-        fail('Codice non valido.');
-        input.select();
+        fail('Codice non valido · ' + (5 - tries) + ' tentativi');
+        cells.forEach(function (c) { c.value = ''; });
+        paint();
+        cells[0].focus();
       }
     }).catch(function () {
+      busy = false;
       btn.disabled = false;
+      btn.textContent = 'Entra';
       fail('Qualcosa non va. Riprova.');
     });
-  });
+  }
 
-  input.focus();
+  form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+
+  cells[0].focus();
 }());
 </script>
 </body>
