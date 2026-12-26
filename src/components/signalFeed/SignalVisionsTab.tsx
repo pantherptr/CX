@@ -15,6 +15,7 @@ import { VisibilityPicker } from './VisibilityPicker';
 import { DEFAULT_VISIBILITY, type Visibility } from '../../lib/data/privacy';
 import { CollabPicker } from './CollabPicker';
 import { collabHandle, inviteCollaborator, leaveCollab, removeCollab, type CollabInfo, type CollabPerson } from '../../lib/data/collab';
+import { useSignalPostingOpen } from '../../lib/data/submissions';
 
 /** "@marco × @luca" for an accepted Collab, "Collaboration pending" for the author's open invitation. */
 function collabLine(c: CollabInfo | null | undefined, t: (s: string) => string): string | null {
@@ -37,6 +38,9 @@ const MAX_VIDEO_SEC = Number.MAX_SAFE_INTEGER;
 export function SignalVisionsTab({ userId, isMe, openVisionId }: { userId: string; isMe: boolean; openVisionId?: string | null }) {
   const [items, setItems] = useState<Vision[] | null>(null);
   const [adding, setAdding] = useState(false);
+  const { profile } = useAuth();
+  const postingOpen = useSignalPostingOpen();
+  const canAdd = postingOpen || Boolean(profile?.is_admin || profile?.is_owner);
   const refresh = useCallback(async () => {
     setItems(await fetchVisions(userId, 60));
   }, [userId]);
@@ -52,7 +56,7 @@ export function SignalVisionsTab({ userId, isMe, openVisionId }: { userId: strin
         items={items}
         isMe={isMe}
         initialOpenId={openVisionId}
-        onAdd={() => setAdding(true)}
+        onAdd={canAdd ? () => setAdding(true) : undefined}
         onChanged={() => void refresh()}
         onDeleted={(id) => setItems((prev) => (prev ?? []).filter((v) => v.id !== id))}
       />
@@ -133,9 +137,11 @@ export function VisionsGrid({
                 {managing ? t('Done') : t('Manage')}
               </button>
             )}
-            <button type="button" onClick={onAdd} className="pressable inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-detail font-semibold text-white transition-colors hover:bg-ink/90">
-              <Icon name="plus" size={15} strokeWidth={2.6} /> {t('Add')}
-            </button>
+            {onAdd && (
+              <button type="button" onClick={onAdd} className="pressable inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-detail font-semibold text-white transition-colors hover:bg-ink/90">
+                <Icon name="plus" size={15} strokeWidth={2.6} /> {t('Add')}
+              </button>
+            )}
           </div>
         )}
       </header>
@@ -168,9 +174,9 @@ export function VisionsGrid({
       {items && items.length === 0 && (
         <div className="px-6 py-14 text-center">
           <p className="text-body text-muted">
-            {isMe ? t('Your portfolio is empty. Add the photos and videos you want to be remembered for.') : t('No Visions yet.')}
+            {isMe && onAdd ? t('Your portfolio is empty. Add the photos and videos you want to be remembered for.') : t('No Visions yet.')}
           </p>
-          {isMe && (
+          {isMe && onAdd && (
             <button type="button" onClick={onAdd} className="pressable mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ink px-5 text-detail font-semibold text-white">
               <Icon name="plus" size={15} strokeWidth={2.6} /> {t('Add to Visions')}
             </button>

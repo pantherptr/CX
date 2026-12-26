@@ -1,4 +1,5 @@
 import { supabase } from '../supabase';
+import { withCredits } from './submissions';
 import type { ContentType } from './privacy';
 
 /**
@@ -42,8 +43,11 @@ export async function fetchCollabs(type: CollabContentType, ids: string[]): Prom
 /** Attaches `collab` to every item that has one. Fails open: with no migration, items come back untouched. */
 export async function withCollabs<T extends { id: string; collab?: CollabInfo | null }>(type: CollabContentType, items: T[]): Promise<T[]> {
   if (items.length === 0) return items;
-  const map = await fetchCollabs(type, items.map((i) => i.id));
-  return map.size === 0 ? items : items.map((i) => (map.has(i.id) ? { ...i, collab: map.get(i.id)! } : i));
+  const [map, credited] = await Promise.all([
+    fetchCollabs(type, items.map((i) => i.id)),
+    type === 'post' ? withCredits(items) : Promise.resolve(items),
+  ]);
+  return map.size === 0 ? credited : credited.map((i) => (map.has(i.id) ? { ...i, collab: map.get(i.id)! } : i));
 }
 
 /** The "@marco × @luca" line (usernames when they exist). */

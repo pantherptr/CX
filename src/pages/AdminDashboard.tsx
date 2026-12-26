@@ -15,8 +15,9 @@ import { ReviewPanel } from '../components/admin/ReviewPanel';
 import { AnnouncementsPanel } from '../components/admin/AnnouncementsPanel';
 import { CasesPanel } from '../components/admin/CasesPanel';
 import { MediaPanel } from '../components/admin/MediaPanel';
+import { SubmissionsPanel } from '../components/admin/SubmissionsPanel';
 
-type Tab = 'verifications' | 'users' | 'bookings' | 'cars' | 'spotlight' | 'ads' | 'payouts' | 'reports' | 'announcements' | 'cases' | 'media' | 'catalog' | 'review' | 'signal-demo';
+type Tab = 'verifications' | 'users' | 'bookings' | 'cars' | 'spotlight' | 'ads' | 'payouts' | 'reports' | 'announcements' | 'cases' | 'media' | 'submissions' | 'catalog' | 'review' | 'signal-demo';
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: 'verifications', label: 'Verifications', icon: 'shield' },
@@ -31,6 +32,7 @@ const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: 'announcements', label: 'Announcements', icon: 'bell' },
   { id: 'cases', label: 'Cases', icon: 'pin' },
   { id: 'media', label: 'Media', icon: 'image' },
+  { id: 'submissions', label: 'SIGNAL inbox', icon: 'camera' },
   { id: 'catalog', label: 'Catalog', icon: 'cars' },
   { id: 'signal-demo', label: 'Signal Demo', icon: 'sparkles' },
 ];
@@ -40,7 +42,7 @@ export default function AdminDashboard() {
   const [tab, setTab] = useState<Tab>(() => {
     // the page can be opened on a given tab with a #hash (a notification links to #reports)
     const h = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
-    const known: Tab[] = ['verifications', 'users', 'bookings', 'cars', 'spotlight', 'ads', 'payouts', 'reports', 'announcements', 'cases', 'media', 'catalog', 'review', 'signal-demo'];
+    const known: Tab[] = ['verifications', 'users', 'bookings', 'cars', 'spotlight', 'ads', 'payouts', 'reports', 'announcements', 'cases', 'media', 'submissions', 'catalog', 'review', 'signal-demo'];
     return (known as string[]).includes(h) ? (h as Tab) : 'verifications';
   });
 
@@ -91,6 +93,7 @@ export default function AdminDashboard() {
         {tab === 'announcements' && <AnnouncementsPanel />}
         {tab === 'cases' && <CasesPanel />}
         {tab === 'media' && <MediaPanel />}
+        {tab === 'submissions' && <SubmissionsPanel />}
         {tab === 'catalog' && <CatalogPanel />}
         {tab === 'review' && <ReviewPanel />}
         {tab === 'signal-demo' && <SignalDemoPanel />}

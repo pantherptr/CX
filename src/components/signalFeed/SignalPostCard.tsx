@@ -44,6 +44,7 @@ import { Tap, SharedAvatar } from '../motionKit';
 import { useManualTranslate } from '../../lib/i18n/ugc';
 import { useLocale } from '../../lib/i18n';
 import { SponsorPostSheet } from './SponsorPostSheet';
+import { SignalCreditRow } from './SignalCreditRow';
 import { collabHandle, leaveCollab, removeCollab } from '../../lib/data/collab';
 import { uiLocale } from '../../lib/i18n/uiLocale';
 
@@ -1320,6 +1321,8 @@ export function SignalPostCard({
         )}
         </div>
       )}
+
+      {post.credit && <SignalCreditRow credit={post.credit} base={profileBase} />}
 
       {detail && <p className="px-4 pb-3 pt-3 text-caption text-muted sm:px-5">{postedAt}</p>}
 

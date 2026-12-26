@@ -39,6 +39,7 @@ import { FollowerFaces } from './FollowerFaces';
 import { SignalProfileHero } from './SignalProfileHero';
 import { Tap, motion } from '../motionKit';
 import { useAuth } from '../../lib/auth';
+import { useSignalPostingOpen } from '../../lib/data/submissions';
 import { useApp } from '../../lib/store';
 import { CxTeamCover } from '../CxTeamCover';
 import { REELS_FEED } from '../../lib/launch';
@@ -75,6 +76,7 @@ export function SignalProfileDetail({
   onClose: () => void;
 }) {
   const { session } = useAuth();
+  const canPost = useSignalPostingOpen() || canManage;
   const { toast } = useApp();
   const isOfficialVoice = authorId === 'cx' || authorId === 'assistant';
   const [profile, setProfile] = useState<SignalProfile | null | 'error'>(null);
@@ -406,8 +408,8 @@ export function SignalProfileDetail({
       {restPosts && restPosts.length === 0 && !pinnedPost && (
         <div className="flex flex-col items-center px-6 py-14 text-center">
           <CxFlag className="h-24 w-auto text-ink" />
-          <p className="mt-4 text-body text-muted">{isMe ? 'Share your first post.' : 'No posts yet.'}</p>
-          {isMe && (
+          <p className="mt-4 text-body text-muted">{isMe && canPost ? 'Share your first post.' : 'No posts yet.'}</p>
+          {isMe && canPost && (
             <Link to="/signal/community" className="btn btn-primary btn-sm mt-3">
               Create Post
             </Link>

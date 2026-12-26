@@ -7,6 +7,7 @@ import type { SignalPublisherType } from './signalIdentity';
 import { fetchSignalDemoPosts } from './signalDemo';
 import { withoutHidden } from './privacy';
 import { withCollabs, type CollabInfo } from './collab';
+import { withCredits, fetchFeaturedPostIds, type PostCredit } from './submissions';
 import { planImageUpload, withVariantPaths } from '../imageVariants';
 import { shrinkImage } from '../shrinkImage';
 
@@ -73,6 +74,8 @@ export interface EmpirePost {
   id: string;
   /** CX Collab: the second person on this post (accepted), or a pending invitation (author only). */
   collab?: CollabInfo | null;
+  /** The member a CX post features (their photo / video), shown under the media. */
+  credit?: PostCredit | null;
   authorId: string;
   authorName: string;
   authorAvatarUrl: string | null;
@@ -707,7 +710,7 @@ export async function fetchEmpirePinnedPost(): Promise<EmpirePost | null> {
   if (rows.length === 0) return null;
   const post = mapEmpirePost(rows[0]);
   // A post the viewer may not see behaves exactly like one that does not exist.
-  return (await withoutHidden('post', [post])).length > 0 ? post : null;
+  return (await withoutHidden('post', [post])).length > 0 ? (await withCredits([post]))[0] : null;
 }
 
 /** The Featured Announcement slot — independent of the paginated feed,
@@ -1086,7 +1089,13 @@ export async function reportEmpireContent(target: { postId: string } | { comment
 export async function fetchEmpirePostsByAuthor(authorId: string, limit = FEED_PAGE_SIZE, before?: string): Promise<EmpirePost[]> {
   const { data, error } = await supabase.rpc('fetch_empire_posts_by_author', { p_author_id: authorId, p_limit: limit, p_before: before ?? null });
   if (error) throw error;
-  return viewablePosts((data as EmpirePostRow[]).map(mapEmpirePost));
+  const own = await viewablePosts((data as EmpirePostRow[]).map(mapEmpirePost));
+  if (before) return own;
+  // CX posts that feature this person show on their profile too
+  const ids = (await fetchFeaturedPostIds(authorId)).filter((id) => !own.some((p) => p.id === id));
+  if (ids.length === 0) return own;
+  const featured = (await Promise.all(ids.map((id) => fetchEmpirePostById(id).catch(() => null)))).filter((p): p is EmpirePost => p !== null);
+  return [...own, ...featured].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export async function fetchEmpireSavedPosts(limit = FEED_PAGE_SIZE, before?: string): Promise<EmpirePost[]> {
@@ -1217,7 +1226,7 @@ export async function setEmpirePostFeatured(postId: string, featured: boolean): 
 export async function fetchEmpireFeaturedPosts(limit = 6): Promise<EmpirePost[]> {
   const { data, error } = await supabase.rpc('fetch_empire_featured_posts', { p_limit: limit });
   if (error) throw error;
-  return (data as EmpirePostRow[]).map(mapEmpirePost);
+  return withCredits((data as EmpirePostRow[]).map(mapEmpirePost));
 }
 
 export function useEmpireFeaturedPosts() {

@@ -39,6 +39,8 @@ import {
 import { useEmpireHighlights, highlightAsStory, deleteEmpireHighlight } from '../lib/data/empireHighlights';
 import { maybeSignalDemoGenerate } from '../lib/data/signalDemo';
 import { REELS_FEED } from '../lib/launch';
+import { useSignalPostingOpen } from '../lib/data/submissions';
+import { SignalSubmitCard } from '../components/signalFeed/SignalSubmitCard';
 
 /** SIGNAL (renamed from "Empire" — see empireFeed.ts's header for why the
  *  underlying `empire_*` data layer kept its name) — CX Rent's social/news
@@ -81,17 +83,10 @@ export default function Signal() {
   const base = space === 'community' ? '/signal/community' : '/signal';
 
   const canManage = Boolean(profile?.is_admin || profile?.is_owner);
-  // Any signed-in user can publish in Community under their own real
-  // identity ('self', never one of the three official voices — see
-  // signalIdentity.ts) — a deliberate policy choice (Host/Verified
-  // Client/plain Client all get the same right to post; the badge next
-  // to their name is what actually distinguishes them, resolved live by
-  // resolveSignalIdentity's own 'self' case). Server-side enforcement
-  // lives in can_publish_signal_content() (0053_signal_open_community_
-  // publishing.sql), not here — this only gates the UI. Distinct from
-  // canManage, which is about moderating everyone's content, not being
-  // allowed to post at all.
-  const canPublishSelf = Boolean(session);
+  // SIGNAL is curated: only the team publishes, members send their shot (SignalSubmitCard). If posting is
+  // reopened (Admin → SIGNAL inbox), everyone publishes under their own name again. The database enforces it (0152).
+  const postingOpen = useSignalPostingOpen();
+  const canPublishSelf = Boolean(session) && (canManage || postingOpen);
   const canPostHere = space === 'official' ? canManage : canPublishSelf;
 
   // Official has no category filter any more — the feed is always "all".
@@ -470,6 +465,8 @@ export default function Signal() {
           )
         )}
 
+        {!postingOpen && !canManage && <SignalSubmitCard userId={session.user.id} />}
+
         {canPostHere && space === 'community' && (
           <SignalCommunityComposer
             expanded={composerOpen}
@@ -601,7 +598,7 @@ export default function Signal() {
               {space === 'official' ? t('Signal is just getting started.') : t('No posts yet')}
             </p>
             <p className="mt-1.5 max-w-[16rem] text-detail text-muted">
-              {space === 'official' ? t('Official updates from CX will appear here.') : t('Be the first to share something with the community.')}
+              {space === 'official' ? t('Official updates from CX will appear here.') : canPostHere ? t('Be the first to share something with the community.') : t('CX picks the best shots members send us.')}
             </p>
             {canPostHere && space === 'community' && (
               <Tap
