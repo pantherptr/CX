@@ -51,7 +51,8 @@ export function chromeColor(light?: string, dark?: string): string {
   return current === 'dark' ? (dark ?? CHROME.dark) : (light ?? CHROME.light);
 }
 
-function paint() {
+/** `again` rewrites the status-bar tag even when the colour is unchanged (Safari can miss the first write). */
+function paint(again = false) {
   const root = document.documentElement;
   root.dataset.theme = current;
   root.style.colorScheme = current;
@@ -62,7 +63,7 @@ function paint() {
     // Full-screen dark layers: with no theme-color at all Safari tints its bars from the page background
     // (which those layers set to their own dark), instead of holding on to the last colour it was given.
     old?.remove();
-  } else if (old?.getAttribute('content') !== colour || !old) {
+  } else if (again || !old || old.getAttribute('content') !== colour) {
     const meta = document.createElement('meta');
     meta.setAttribute('name', 'theme-color');
     meta.setAttribute('content', colour);
@@ -122,12 +123,16 @@ export function setInSignal(on: boolean) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!doc.startViewTransition || reduced) {
     apply();
+    window.setTimeout(() => paint(true), 80);
     return;
   }
   const x = lastPointer?.x ?? window.innerWidth / 2;
   const y = lastPointer?.y ?? window.innerHeight - 40;
   const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
   const t = doc.startViewTransition(apply);
+  // Safari can ignore a status-bar colour written while the page is frozen for the transition: write it again after.
+  const repaint = () => window.setTimeout(() => paint(true), 80);
+  t.finished.then(repaint, repaint);
   t.ready
     .then(() => {
       document.documentElement.animate(
