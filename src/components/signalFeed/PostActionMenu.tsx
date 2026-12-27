@@ -9,6 +9,8 @@ export interface PostMenuItem {
   onClick: () => void;
   danger?: boolean;
   fill?: boolean;
+  /** A second line saying what the entry does. */
+  hint?: string;
 }
 
 /** The "…" menu of a post. On a phone it rises from the bottom as a sheet (easy
@@ -18,8 +20,8 @@ export interface PostMenuItem {
  *  last — and every entry has an icon tile. Rendered in a portal, so no card
  *  transform can displace it, and its taps never reach the card underneath. */
 export function PostActionMenu({
-  anchor, groups, onClose,
-}: { anchor: HTMLElement | null; groups: PostMenuItem[][]; onClose: () => void }) {
+  anchor, groups, quick, onClose,
+}: { anchor: HTMLElement | null; groups: PostMenuItem[][]; /** A row of big buttons above the list. */ quick?: PostMenuItem[]; onClose: () => void }) {
   const { t } = useLocale();
   const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
   const [isPhone, setIsPhone] = useState(() => window.innerWidth < 640);
@@ -46,6 +48,22 @@ export function PostActionMenu({
 
   const body = (
     <div className="py-1.5">
+      {quick && quick.length > 0 && (
+        <div className="grid gap-2 px-2 pb-2 pt-1" style={{ gridTemplateColumns: `repeat(${quick.length}, minmax(0, 1fr))` }}>
+          {quick.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              role="menuitem"
+              onClick={() => { onClose(); item.onClick(); }}
+              className="pressable flex min-w-0 flex-col items-center gap-1.5 rounded-2xl bg-panel px-1 py-3 text-ink transition-colors hover:bg-line active:bg-line"
+            >
+              <span className="text-accent"><Icon name={item.icon} size={21} fill={item.fill} /></span>
+              <span className="max-w-full truncate text-[12px] font-semibold leading-tight">{item.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
       {groups.filter((g) => g.length > 0).map((group, gi) => (
         <div key={gi} className={gi > 0 ? 'mt-1.5 border-t border-line pt-1.5' : ''}>
           {group.map((item) => (
@@ -60,7 +78,10 @@ export function PostActionMenu({
               <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl sm:h-8 sm:w-8 ${item.danger ? 'bg-danger/10' : 'bg-panel'}`}>
                 <Icon name={item.icon} size={17} fill={item.fill} />
               </span>
-              {item.label}
+              <span className="min-w-0">
+                <span className="block">{item.label}</span>
+                {item.hint && <span className="block text-caption font-normal text-muted">{item.hint}</span>}
+              </span>
             </button>
           ))}
         </div>
@@ -91,7 +112,7 @@ export function PostActionMenu({
             role="menu"
             onClick={(e) => e.stopPropagation()}
             style={{ top: pos.top, right: pos.right }}
-            className="absolute w-64 origin-top-right animate-scale-in overflow-hidden rounded-2xl border border-line bg-surface shadow-pop"
+            className="absolute w-72 origin-top-right animate-scale-in overflow-hidden rounded-2xl border border-line bg-surface shadow-pop"
           >
             {body}
           </div>

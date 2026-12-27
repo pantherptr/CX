@@ -27,6 +27,7 @@ import { CollabPicker, collabAllowed } from './CollabPicker';
 import { inviteCollaborator, type CollabInfo, type CollabPerson } from '../../lib/data/collab';
 import { DEFAULT_POST_VISIBILITY, fetchMyVisibility, setContentVisibility, type Visibility } from '../../lib/data/privacy';
 import { useLocale } from '../../lib/i18n';
+import { useSignalPostingOpen } from '../../lib/data/submissions';
 import { uiLocale } from '../../lib/i18n/uiLocale';
 import { useTeamOnlyPublisher } from './SignalPublisherPicker';
 
@@ -132,6 +133,9 @@ export function SignalCommunityComposer({
 }) {
   const { profile } = useAuth();
   const teamOnly = useTeamOnlyPublisher();
+  // While only CX publishes, a member can change the words of their post but not add files (the database refuses).
+  const postingOpen = useSignalPostingOpen();
+  const canAddMedia = postingOpen || Boolean(profile?.is_admin || profile?.is_owner);
   const { toast } = useApp();
   const { t } = useLocale();
   const reduceMotion = useReducedMotion();
@@ -681,7 +685,7 @@ export function SignalCommunityComposer({
                   </p>
                 )}
                 <div className="mt-3 flex items-center gap-1 border-t border-line pt-3">
-                  <label
+                  {canAddMedia && <label
                     onMouseDown={holdFocus}
                     aria-label="Add photo or video"
                     className={`pressable inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-accent-050 px-4 text-detail font-semibold text-accent-700 transition-colors hover:bg-accent-100 ${totalMedia >= MAX_MEDIA || validatingVideo ? 'pointer-events-none opacity-40' : ''}`}
@@ -695,8 +699,8 @@ export function SignalCommunityComposer({
                       className="hidden"
                       onChange={(e) => { void addMediaFiles(e.target.files); e.target.value = ''; }}
                     />
-                  </label>
-                  {full && (
+                  </label>}
+                  {full && canAddMedia && (
                     // straight to the phone's camera: most posts are made on the spot
                     <label
                       onMouseDown={holdFocus}
@@ -760,17 +764,28 @@ export function SignalCommunityComposer({
                       canPublish ? 'bg-ink text-white hover:bg-ink/90' : 'bg-panel text-faint'
                     }`}
                   >
-                    <ActionLabel busy={submitting} busyLabel="Posting…">{editing ? 'Save' : scheduleAt ? t('Schedule') : 'Post'}</ActionLabel>
+                    <ActionLabel busy={submitting} busyLabel="Posting…">{editing ? t('Save') : scheduleAt ? t('Schedule') : 'Post'}</ActionLabel>
                   </Tap>
 
-                  <button
-                    onMouseDown={holdFocus}
-                    onClick={editing ? onCancel : handleClose}
-                    aria-label={editing ? 'Cancel editing' : 'Close composer'}
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-panel hover:text-ink"
-                  >
-                    <Icon name="x" size={18} />
-                  </button>
+                  {editing ? (
+                    <button
+                      type="button"
+                      onMouseDown={holdFocus}
+                      onClick={onCancel}
+                      className="pressable min-h-10 shrink-0 rounded-full px-4 text-[15px] font-semibold text-muted hover:bg-panel hover:text-ink"
+                    >
+                      {t('Cancel')}
+                    </button>
+                  ) : (
+                    <button
+                      onMouseDown={holdFocus}
+                      onClick={handleClose}
+                      aria-label="Close composer"
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-panel hover:text-ink"
+                    >
+                      <Icon name="x" size={18} />
+                    </button>
+                  )}
                 </div>
 
                 {canAttachVehicle && vehiclePickerOpen && (

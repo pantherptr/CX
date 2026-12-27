@@ -1110,6 +1110,25 @@ export function SignalPostCard({
       : [[{ icon: 'info', label: 'Report post', onClick: () => void handleReport() }] as PostMenuItem[]]),
   ];
 
+  // A member's own post: the everyday actions as big buttons, the rest explained, delete on its own.
+  const memberMenu = isOwnPost && !canManage && !post.isDemo;
+  const memberQuick: PostMenuItem[] = [
+    { icon: 'send', label: t('Send'), onClick: () => setShareSheetOpen(true) },
+    { icon: 'chart', label: t('Insights'), onClick: () => setInsightsOpen(true) },
+    { icon: 'pinned', label: t(post.pinnedToProfile ? 'Unpin' : 'Pin'), onClick: () => void handleProfilePinToggle(), fill: post.pinnedToProfile },
+    { icon: 'package', label: t(post.isArchived ? 'Unarchive' : 'Archive post'), onClick: () => void handleArchiveToggle() },
+  ];
+  const memberGroups: PostMenuItem[][] = [
+    [
+      ...(isSpotlightPost ? [] : [{ icon: 'edit', label: t('Edit post'), hint: t('Change the text of your post'), onClick: () => setEditing(true) } as PostMenuItem]),
+      ...(post.publisherType === 'self' && !isSpotlightPost && !sponsored
+        ? [{ icon: 'trending', label: t('Sponsor this post'), hint: t('Show it to more people'), onClick: () => setSponsorOpen(true) } as PostMenuItem]
+        : []),
+      ...(collab ? [{ icon: 'users', label: t('Remove collaborator'), onClick: () => void handleRemoveCollab() } as PostMenuItem] : []),
+    ],
+    [{ icon: 'trash', label: t('Delete post'), onClick: () => void handleDelete(), danger: true }],
+  ];
+
   return (
     <article
       onClick={handleCardClick}
@@ -1192,7 +1211,7 @@ export function SignalPostCard({
               <Icon name="moreHorizontal" size={20} />
             </button>
             {insightsOpen && <SignalPostInsights post={post} open onClose={() => setInsightsOpen(false)} />}
-            {menuOpen && <PostActionMenu anchor={menuBtnRef.current} groups={menuGroups} onClose={() => setMenuOpen(false)} />}
+            {menuOpen && <PostActionMenu anchor={menuBtnRef.current} groups={memberMenu ? memberGroups : menuGroups} quick={memberMenu ? memberQuick : undefined} onClose={() => setMenuOpen(false)} />}
           </div>
         )}
       </div>
