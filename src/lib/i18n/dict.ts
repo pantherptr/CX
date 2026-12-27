@@ -844,8 +844,6 @@ const ROWS: Row[] = [
   ['Choose a photo or video', 'Scegli foto o video', 'Alege o poză sau un video', 'Elige foto o vídeo'],
   ['Up to 5 files', 'Fino a 5 file', 'Până la 5 fișiere', 'Hasta 5 archivos'],
   ['Which car, where, when', 'Che auto, dove, quando', 'Ce mașină, unde, când', 'Qué coche, dónde, cuándo'],
-  ['Add a photo first', 'Prima aggiungi una foto', 'Mai întâi adaugă o poză', 'Primero añade una foto'],
-  ['Tick the box to send', 'Spunta la casella per inviare', 'Bifează căsuța ca să trimiți', 'Marca la casilla para enviar'],
   ['Send us your shot', 'Mandaci il tuo scatto', 'Trimite-ne fotografia ta', 'Envíanos tu foto'],
   ['CX publishes the best ones, with your profile.', 'CX pubblica i migliori, con il tuo profilo.', 'CX publică cele mai bune, cu profilul tău.', 'CX publica las mejores, con tu perfil.'],
   ['Your best photos or a video. If CX picks it, it goes on SIGNAL with your profile.', 'Le tue foto migliori o un video. Se CX lo sceglie, va su SIGNAL con il tuo profilo.', 'Cele mai bune fotografii ale tale sau un video. Dacă CX îl alege, apare pe SIGNAL cu profilul tău.', 'Tus mejores fotos o un vídeo. Si CX lo elige, sale en SIGNAL con tu perfil.'],

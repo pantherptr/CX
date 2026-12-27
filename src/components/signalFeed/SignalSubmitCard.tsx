@@ -106,46 +106,57 @@ export function SignalSubmitCard({ userId }: { userId: string }) {
       )}
 
       <Modal open={open} onClose={() => !sending && setOpen(false)} labelledBy="submit-title">
-        <div className="p-5">
-          <h2 id="submit-title" className="font-display text-lead font-semibold text-ink">{t('Send us your shot')}</h2>
-          <p className="mt-1 text-detail text-muted">{t('Your best photos or a video. If CX picks it, it goes on SIGNAL with your profile.')}</p>
+        <div>
+          <div className="p-5">
+            <div className="flex items-start justify-between gap-3">
+              <h2 id="submit-title" className="font-display text-lead font-semibold text-ink">{t('Send us your shot')}</h2>
+              <span className="shrink-0 rounded-full bg-panel px-2.5 py-1 text-caption font-semibold tabular-nums text-ink-soft">{files.length}/{MAX_FILES}</span>
+            </div>
+            <p className="mt-1 text-detail text-muted">{t('Your best photos or a video. If CX picks it, it goes on SIGNAL with your profile.')}</p>
 
-          <input ref={input} type="file" accept="image/*,video/*" multiple className="sr-only" onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
-          {files.length === 0 ? (
-            <button type="button" onClick={() => input.current?.click()} className="pressable mt-4 flex w-full flex-col items-center gap-3 rounded-2xl border border-dashed border-line-strong bg-panel/50 px-4 py-9 text-center">
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-accent-bright/15 text-accent"><Icon name="camera" size={25} /></span>
-              <span className="text-body font-semibold text-ink">{t('Choose a photo or video')}</span>
-              <span className="text-caption text-muted">{t('Up to 5 files')}</span>
-            </button>
-          ) : (
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              {files.map(({ file, url }) => (
-                <div key={url} className="relative aspect-square overflow-hidden rounded-xl bg-panel">
-                  {isVideoFile(file) ? <video src={url} muted playsInline className="h-full w-full object-cover" /> : <img src={url} alt="" className="h-full w-full object-cover" />}
-                  <button type="button" onClick={() => remove(url)} aria-label={t('Remove')} className="absolute right-0 top-0 grid h-11 w-11 place-items-center text-white">
-                    <span className="grid h-7 w-7 place-items-center rounded-full bg-black/65"><Icon name="x" size={14} /></span>
-                  </button>
-                </div>
-              ))}
-              {files.length < MAX_FILES && (
-                <button type="button" onClick={() => input.current?.click()} className="pressable grid aspect-square place-items-center rounded-xl border border-dashed border-line-strong text-ink-soft">
-                  <span className="flex flex-col items-center gap-1 text-caption font-semibold"><Icon name="plus" size={20} />{t('Add')}</span>
+            <input ref={input} type="file" accept="image/*,video/*" multiple className="sr-only" onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
+            <div className="mt-4" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); add(e.dataTransfer.files); }}>
+              {files.length === 0 ? (
+                <button type="button" onClick={() => input.current?.click()} className="pressable flex w-full flex-col items-center rounded-2xl border border-dashed border-line-strong bg-panel/40 px-4 py-7 text-center">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-surface text-accent"><Icon name="camera" size={20} /></span>
+                  <span className="mt-3 text-body font-semibold text-ink">{t('Choose a photo or video')}</span>
+                  <span className="mt-0.5 text-caption text-muted">{t('Up to 5 files')}</span>
                 </button>
+              ) : (
+                <div className="grid grid-cols-3 gap-2">
+                  {files.map(({ file, url }) => (
+                    <div key={url} className="relative aspect-square overflow-hidden rounded-xl bg-panel">
+                      {isVideoFile(file) ? <video src={url} muted playsInline className="h-full w-full object-cover" /> : <img src={url} alt="" className="h-full w-full object-cover" />}
+                      <button type="button" onClick={() => remove(url)} aria-label={t('Remove')} className="absolute right-0 top-0 grid h-11 w-11 place-items-center text-white">
+                        <span className="grid h-7 w-7 place-items-center rounded-full bg-black/65"><Icon name="x" size={14} /></span>
+                      </button>
+                    </div>
+                  ))}
+                  {files.length < MAX_FILES && (
+                    <button type="button" onClick={() => input.current?.click()} className="pressable grid aspect-square place-items-center rounded-xl border border-dashed border-line-strong text-ink-soft">
+                      <span className="flex flex-col items-center gap-1 text-caption font-semibold"><Icon name="plus" size={20} />{t('Add')}</span>
+                    </button>
+                  )}
+                </div>
               )}
             </div>
-          )}
 
-          <label htmlFor="submit-note" className="mt-4 block text-detail font-semibold text-ink">{t('A line about it (optional)')}</label>
-          <textarea id="submit-note" value={note} maxLength={500} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('Which car, where, when')} className="input mt-1.5 w-full resize-none" />
+            <label htmlFor="submit-note" className="mt-4 block text-detail font-semibold text-ink">{t('A line about it (optional)')}</label>
+            <textarea id="submit-note" value={note} maxLength={500} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('Which car, where, when')} className="input mt-1.5 w-full resize-none" />
+          </div>
 
-          <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl border border-line p-3 text-detail text-ink-soft">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-accent-bright" />
-            {t('This is my own content and CX may publish it on SIGNAL with my name.')}
-          </label>
-
-          <button type="button" onClick={send} disabled={sending || files.length === 0 || !consent} className="btn btn-primary mt-4 w-full">
-            {sending ? t('Sending…') : files.length === 0 ? t('Add a photo first') : !consent ? t('Tick the box to send') : t('Send to CX')}
-          </button>
+          <div className="border-t border-line bg-panel/40 p-5">
+            <label className="flex cursor-pointer items-start gap-3 text-detail text-ink-soft">
+              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-accent-bright" />
+              {t('This is my own content and CX may publish it on SIGNAL with my name.')}
+            </label>
+            <div className="mt-4 flex gap-2">
+              <button type="button" onClick={() => setOpen(false)} disabled={sending} className="btn btn-secondary shrink-0">{t('Cancel')}</button>
+              <button type="button" onClick={send} disabled={sending || files.length === 0 || !consent} className="btn btn-primary min-w-0 flex-1">
+                {sending ? t('Sending…') : t('Send to CX')}
+              </button>
+            </div>
+          </div>
         </div>
       </Modal>
     </div>
