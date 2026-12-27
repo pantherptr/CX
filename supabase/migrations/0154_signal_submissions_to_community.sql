@@ -35,6 +35,7 @@ begin
     insert into public.empire_posts (author_id, category, title, body, media_paths, comments_disabled, publisher_type)
     values (s.user_id, 'community', null, coalesce(nullif(trim(p_text), ''), chr(8203)), s.media_paths, false, 'self')
     returning id into v_post;
+    insert into public.signal_post_credits (post_id, user_id) values (v_post, s.user_id);
     select lang into v_lang from public.user_notification_prefs where user_id = s.user_id;
     perform public.create_app_notification(
       s.user_id, 'signal_featured',
@@ -56,4 +57,18 @@ update public.empire_posts e
 set author_id = c.user_id, publisher_type = 'self', category = 'community'
 from public.signal_post_credits c
 where c.post_id = e.id;
-delete from public.signal_post_credits;
+
+-- Every picked shot keeps the member + CX header, also one that lost its credit.
+insert into public.signal_post_credits (post_id, user_id)
+select s.post_id, s.user_id from public.signal_submissions s
+where s.status = 'published' and s.post_id is not null
+on conflict (post_id) do nothing;
+
+-- "Featured" on a profile lists only posts that are not already the person's own.
+create or replace function public.fetch_featured_post_ids(p_user_id uuid)
+returns table (post_id uuid)
+language sql stable security definer set search_path = public
+as $$
+  select c.post_id from public.signal_post_credits c join public.empire_posts e on e.id = c.post_id
+  where c.user_id = p_user_id and e.author_id <> p_user_id order by e.created_at desc limit 12;
+$$;

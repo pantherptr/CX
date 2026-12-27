@@ -44,7 +44,7 @@ import { Tap, SharedAvatar } from '../motionKit';
 import { useManualTranslate } from '../../lib/i18n/ugc';
 import { useLocale } from '../../lib/i18n';
 import { SponsorPostSheet } from './SponsorPostSheet';
-import { SignalCreditRow } from './SignalCreditRow';
+import { SignalCollabHeader } from './SignalCollabHeader';
 import { collabHandle, leaveCollab, removeCollab } from '../../lib/data/collab';
 import { uiLocale } from '../../lib/i18n/uiLocale';
 
@@ -1129,6 +1129,10 @@ export function SignalPostCard({
       )}
 
       <div className="flex items-start gap-3 px-4 pb-2.5 pt-3.5 sm:px-5">
+        {post.credit ? (
+          <SignalCollabHeader credit={post.credit} base={profileBase} when={`${timeAgo(post.createdAt)}${post.editedAt ? ' · Edited' : ''}${post.isArchived ? ' · Archived' : ''}`} />
+        ) : (
+          <>
         <Link to={signalProfileHref(post, profileBase)} onPointerDown={() => prefetchProfile(post.isDemo ? null : post.authorId)} viewTransition aria-label={post.authorName} className="shrink-0">
           <SignalIdentityAvatar identity={identity} size={40} />
         </Link>
@@ -1157,6 +1161,8 @@ export function SignalPostCard({
             </div>
           )}
         </div>
+          </>
+        )}
         {/* Every item here (Edit/Pin/Feature/Archive/Delete/Report) acts
             on a real empire_posts row — none of it applies to a demo
             post, whose id doesn't exist in that table. Respect/Save/
@@ -1322,7 +1328,6 @@ export function SignalPostCard({
         </div>
       )}
 
-      {post.credit && <SignalCreditRow credit={post.credit} base={profileBase} />}
 
       {detail && <p className="px-4 pb-3 pt-3 text-caption text-muted sm:px-5">{postedAt}</p>}
 

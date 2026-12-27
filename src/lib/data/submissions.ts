@@ -90,11 +90,11 @@ export async function decideSubmission(id: string, publish: boolean, text = ''):
   return { error: error?.message ?? null };
 }
 
-/** The member a CX post features. */
+/** The member whose shot a post carries. */
 export interface PostCredit { id: string; name: string; username: string | null; avatarUrl: string | null }
 
 export async function withCredits<T extends { id: string; publisherType?: string; credit?: PostCredit | null }>(items: T[]): Promise<T[]> {
-  const ids = items.filter((i) => i.publisherType === 'cx').map((i) => i.id);
+  const ids = items.filter((i) => i.publisherType === 'cx' || i.publisherType === 'self').map((i) => i.id);
   if (ids.length === 0) return items;
   const { data, error } = await supabase.rpc('fetch_post_credits', { p_ids: ids });
   if (error || !Array.isArray(data) || data.length === 0) return items;
