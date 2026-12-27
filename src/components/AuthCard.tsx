@@ -4,7 +4,7 @@ import { ChromeBat } from './CxBatIntro';
 import { useLocale } from '../lib/i18n';
 
 /** The shared sign-in / sign-up card: a white card on a soft light field
- *  with a staggered entrance, a pointer tilt + spotlight, a turning edge
+ *  with a staggered entrance, a pointer spotlight, a turning edge
  *  beam, and a small car that drives around the card on its own.
  *
  *  The car is a little driving sim. Most of the time it just *drives* —
@@ -208,18 +208,15 @@ export function AuthCard({ title, subtitle, children }: { title: string; subtitl
   const reduceMotion = useReducedMotion();
   const heading = t(title);
   const { frame, car, skid } = useCardLight(!reduceMotion);
-  const tilt = useRef<HTMLDivElement>(null);
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reduceMotion || e.pointerType === 'touch') return;
     const box = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - box.left) / box.width;
     const py = (e.clientY - box.top) / box.height;
-    if (tilt.current) tilt.current.style.transform = `perspective(1100px) rotateX(${(0.5 - py) * 5}deg) rotateY(${(px - 0.5) * 6}deg)`;
     frame.current?.style.setProperty('--mx', `${px * 100}%`);
     frame.current?.style.setProperty('--my', `${py * 100}%`);
   };
-  const onPointerLeave = () => { if (tilt.current) tilt.current.style.transform = ''; };
 
   const letter = {
     hidden: reduceMotion ? { opacity: 1 } : { opacity: 0, y: 14, filter: 'blur(8px)' },
@@ -238,9 +235,8 @@ export function AuthCard({ title, subtitle, children }: { title: string; subtitl
         transition={SPRING_SMOOTH}
         className="w-full max-w-[420px]"
         onPointerMove={onPointerMove}
-        onPointerLeave={onPointerLeave}
       >
-        <div ref={tilt} className="transition-transform duration-200 ease-out [transform-style:preserve-3d]">
+        <div>
           <div ref={frame} className="auth-beam relative">
             <canvas ref={skid} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 h-full w-full" />
             <div ref={car} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-20 will-change-transform">

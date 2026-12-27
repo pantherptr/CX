@@ -94,8 +94,8 @@ export function Logo({
   const { session } = useAuth();
   const homePath = useHomePath();
   return (
-    <Link to={session ? homePath : '/'} className={`group inline-flex min-h-11 items-center ${className}`} aria-label="CX home">
-      <CxBatIntro className="h-9 shrink-0 transition-transform duration-300 group-hover:-rotate-3 sm:h-10" />
+    <Link to={session ? homePath : '/'} className={`inline-flex min-h-11 items-center ${className}`} aria-label="CX home">
+      <CxBatIntro className="h-9 shrink-0 sm:h-10" />
     </Link>
   );
 }
