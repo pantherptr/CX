@@ -1527,6 +1527,7 @@ const ROWS: Row[] = [
   ["Your CX\nboarding pass", "Il tuo boarding\npass CX", "Cartea ta CX\nde îmbarcare", "Tu tarjeta de\nembarque CX"],
   ["Booking", "Prenotazione", "Rezervare", "Reserva"],
   ["Guest", "Ospite", "Oaspete", "Invitado"],
+  ["Continue as guest", "Entra come ospite", "Intră ca oaspete", "Entrar como invitado"],
   ["Days", "Giorni", "Zile", "Días"],
   ["Gearbox", "Cambio", "Cutie de viteze", "Cambio"],
   ["Hosted by {name}", "Host: {name}", "Gazdă: {name}", "Anfitrión: {name}"],

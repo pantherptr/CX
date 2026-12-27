@@ -60,6 +60,10 @@ export default function Login() {
         </AuthItem>
       </form>
 
+      <AuthItem className="mt-3">
+        <Link to="/browse" className="btn btn-secondary btn-block btn-lg">{t('Continue as guest')}</Link>
+      </AuthItem>
+
       <AuthItem stop>
         <AuthDivider />
         <GoogleSignInButton label="Sign in with Google" />
