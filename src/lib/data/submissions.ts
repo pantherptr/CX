@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../supabase';
+import { apiUrl } from '../api';
 
 /** SIGNAL is curated (0152): the team publishes, members send their best shot and may be featured. */
 
@@ -42,8 +43,24 @@ export async function fetchMySubmissions(userId: string): Promise<MySubmission[]
   return data.map((r) => ({ id: r.id, status: r.status, mediaPaths: r.media_paths, postId: r.post_id, createdAt: r.created_at }));
 }
 
+/** Push to the team's phones. Fire and forget: the shot is already in the queue. */
+async function notifyTeam(): Promise<void> {
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return;
+    await fetch(apiUrl('/api/notify-message'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+      body: JSON.stringify({ type: 'signal_submitted' }),
+    });
+  } catch {
+    /* the inbox notice still arrives */
+  }
+}
+
 export async function submitContent(mediaPaths: string[], note: string): Promise<{ error: string | null }> {
   const { error } = await supabase.rpc('submit_signal_content', { p_media_paths: mediaPaths, p_note: note });
+  if (!error) void notifyTeam();
   return { error: error?.message ?? null };
 }
 

@@ -75,6 +75,15 @@ export const TEXTS: Record<string, Entry> = {
     title: { en: '', it: '', ro: '', es: '' },
     body: { en: 'Sent you a message', it: 'Ti ha inviato un messaggio', ro: 'Ți-a trimis un mesaj', es: 'Te ha enviado un mensaje' },
   },
+  signal_submitted: {
+    title: { en: 'New shot for SIGNAL', it: 'Nuovo scatto per SIGNAL', ro: 'Fotografie nouă pentru SIGNAL', es: 'Nueva foto para SIGNAL' },
+    body: {
+      en: '{name} sent something. Open Admin → SIGNAL inbox.',
+      it: '{name} ha inviato qualcosa. Apri Admin → SIGNAL inbox.',
+      ro: '{name} a trimis ceva. Deschide Admin → SIGNAL inbox.',
+      es: '{name} envió algo. Abre Admin → SIGNAL inbox.',
+    },
+  },
   listing_submitted: {
     title: { en: 'New listing to review', it: 'Nuovo annuncio da rivedere', ro: 'Anunț nou de verificat', es: 'Nuevo anuncio por revisar' },
     body: {

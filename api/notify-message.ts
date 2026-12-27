@@ -195,6 +195,41 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({ notified: (team ?? []).length });
   }
 
+  // A member sent a photo / video for SIGNAL: push the team (the inbox row is written by migration 0153).
+  // Nothing is taken from the request: the caller must really have a shot sent in the last few minutes.
+  if (type === 'signal_submitted') {
+    const memberClient = createClient(supabaseUrl, anonKey, {
+      global: { headers: { Authorization: authHeader } },
+      auth: { persistSession: false },
+    });
+    const { data: { user: member } } = await memberClient.auth.getUser();
+    if (!member) return res.status(401).json({ error: 'Your session has expired — please sign in again.' });
+    const admin = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false } });
+    const since = new Date(Date.now() - 5 * 60_000).toISOString();
+    const { data: recent } = await admin
+      .from('signal_submissions').select('id')
+      .eq('user_id', member.id).eq('status', 'pending').gte('created_at', since).limit(1);
+    if (!recent?.length) return res.status(200).json({ skipped: true });
+    const [{ data: sender }, { data: team }] = await Promise.all([
+      admin.from('profiles').select('full_name').eq('id', member.id).maybeSingle(),
+      admin.from('profiles').select('id').or('is_admin.eq.true,is_owner.eq.true'),
+    ]);
+    const name = (sender as { full_name: string | null } | null)?.full_name || 'CX user';
+    await Promise.all(
+      (team ?? []).filter((t: { id: string }) => t.id !== member.id).map(async (t: { id: string }) => {
+        const prefs = await getNotificationPrefs(admin, t.id);
+        if (!prefs.push) return;
+        const tx = text('signal_submitted', await getUserLang(admin, t.id), { name });
+        await sendPushToUser(admin, t.id, {
+          title: tx?.title ?? 'New shot for SIGNAL',
+          body: tx?.body ?? `${name} sent something. Open Admin → SIGNAL inbox.`,
+          data: { url: '/admin#submissions' },
+        });
+      }),
+    );
+    return res.status(200).json({ notified: (team ?? []).length });
+  }
+
   if (!conversationId) {
     return res.status(400).json({ error: 'Missing conversationId.' });
   }
