@@ -567,6 +567,15 @@ export function SignalPostCard({
   const postedAt = new Date(post.createdAt).toLocaleString(lang === 'en' ? uiLocale() : lang, { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'long', year: 'numeric' });
 
   const isExclusive = post.category === 'exclusive';
+  // Like X: short figures in the feed (5K), the exact ones once the post is open (5.000).
+  const barCounts = !detail || featured;
+  const exact = (n: number) => n.toLocaleString(lang === 'en' ? uiLocale() : lang, { useGrouping: true });
+  const stats: [number, string][] = [
+    [post.viewCount, post.viewCount === 1 ? 'view' : 'views'],
+    [post.likeCount, 'Respect'],
+    [post.saveCount, post.saveCount === 1 ? 'save' : 'saves'],
+    ...(canManage ? [[post.shareCount, post.shareCount === 1 ? 'share' : 'shares'] as [number, string]] : []),
+  ];
   const identity = resolveSignalIdentity(post.publisherType, post.authorName, post.authorAvatarUrl, post.authorIsHost, post.authorIsVerifiedClient, post.authorIsOwner, post.authorIsAdmin, post.authorUsername, post.authorId);
   // Real ownership (not just admin moderation) — a Host/Verified Client
   // can edit/delete their own post even without canManage's broader
@@ -1330,6 +1339,15 @@ export function SignalPostCard({
 
 
       {detail && <p className="px-4 pb-3 pt-3 text-caption text-muted sm:px-5">{postedAt}</p>}
+      {!barCounts && (
+        <p className="mx-4 flex flex-wrap gap-x-4 gap-y-1 border-y border-line py-2.5 text-caption text-muted sm:mx-5">
+          {stats.map(([n, word]) => (
+            <span key={word} className="whitespace-nowrap">
+              <span className="font-semibold tabular-nums text-ink">{exact(n)}</span> {t(word)}
+            </span>
+          ))}
+        </p>
+      )}
 
       {/* The stats bar under every post: a plain row of icon + number — views,
           Respects and Saves for everyone (numbers only, never who), plus
@@ -1350,7 +1368,7 @@ export function SignalPostCard({
                   className="pressable inline-flex min-h-9 select-none items-center gap-1.5"
                 >
                   <span className={`${BAR_ICON}`}><EyeIcon size={15} playKey={viewPlay} className="shrink-0 text-faint" /></span>
-                  <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.viewCount)}</span>
+                  {barCounts && <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.viewCount)}</span>}
                   <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-accent-bright px-1 text-[10px] font-bold leading-none text-white">
                     {myViews > 1 ? `+${myViews - 1}` : '+'}
                   </span>
@@ -1365,7 +1383,7 @@ export function SignalPostCard({
                     className="pressable inline-flex min-h-9 select-none items-center gap-1.5"
                   >
                     <span className={BAR_ICON}><EyeIcon size={15} playKey={viewPlay} className="shrink-0 text-faint" /></span>
-                    <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.viewCount)}</span>
+                    {barCounts && <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.viewCount)}</span>}
                   </button>
                   {viewsInfo && (
                     <>
@@ -1399,7 +1417,7 @@ export function SignalPostCard({
                 <span className={BAR_ICON}>
                   <RespectIcon size={14} filled={myRespects > 0} playKey={respectPlay} />
                 </span>
-                <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.likeCount)}</span>
+                {barCounts && <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.likeCount)}</span>}
               </Tap>
             ) : (
               <Tap
@@ -1413,7 +1431,7 @@ export function SignalPostCard({
                   {/* the burst, only when a Respect has just been given */}
                   <RespectParticles fireKey={post.likedByMe ? respectPlay : 0} className="left-1/2 top-1/2" />
                 </span>
-                <RollingCount value={post.likeCount} format={compact} className="text-[13.5px] font-normal leading-none text-muted" />
+                {barCounts && <RollingCount value={post.likeCount} format={compact} className="text-[13.5px] font-normal leading-none text-muted" />}
               </Tap>
             )}
             {respected && (
@@ -1437,7 +1455,7 @@ export function SignalPostCard({
             <span className={`${BAR_ICON} `}>
               <ShareIcon size={15} playKey={sharePlay} />
             </span>
-            {canManage && <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.shareCount)}</span>}
+            {canManage && barCounts && <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.shareCount)}</span>}
           </Tap>
         </div>
 
@@ -1472,7 +1490,7 @@ export function SignalPostCard({
               <span className={BAR_ICON}>
                 <BookmarkIcon size={15} filled={mySaves > 0} playKey={savePlay} />
               </span>
-              <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.saveCount)}</span>
+              {barCounts && <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.saveCount)}</span>}
             </Tap>
           ) : (
             <Tap
@@ -1489,7 +1507,7 @@ export function SignalPostCard({
               <span className={BAR_ICON}>
                 <BookmarkIcon size={15} filled={post.savedByMe} playKey={savePlay} />
               </span>
-              <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.saveCount)}</span>
+              {barCounts && <span className="text-[13.5px] font-normal leading-none text-muted">{compact(post.saveCount)}</span>}
             </Tap>
           )}
         </div>
