@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../Icon';
+import { ShotBadges } from '../Stickers';
 import { Modal } from '../primitives';
 import { FileUpload, type PickedFile } from '../ui/file-upload-03';
 import { UploadDialog } from '../ui/file-upload-01';
@@ -69,14 +70,15 @@ export function SignalSubmitCard({ userId }: { userId: string }) {
   };
 
   return (
-    <div className="mb-3 rounded-[26px] border border-accent-bright/30 bg-gradient-to-r from-accent-bright/15 via-accent-bright/5 to-transparent p-2.5">
-      <button type="button" onClick={() => setOpen(true)} className="pressable flex w-full items-center gap-3 pl-2.5 text-left">
+    <div className="card mb-3 !border-accent-bright/40 p-2.5">
+      <button type="button" onClick={() => setOpen(true)} className="pressable flex w-full items-center gap-3 pl-1 text-left">
+        <ShotBadges className="h-11 w-auto shrink-0" />
         <span className="min-w-0 flex-1 py-1">
           <span className="block font-display text-body font-semibold leading-tight tracking-tight text-ink">{t('Send us your shot')}</span>
           <span className="mt-0.5 block text-caption text-muted">{t('CX publishes the best ones, with your profile.')}</span>
         </span>
-        <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent-bright text-black">
-          <Icon name="camera" size={21} />
+        <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-bright text-black">
+          <Icon name="plus" size={19} />
         </span>
       </button>
 

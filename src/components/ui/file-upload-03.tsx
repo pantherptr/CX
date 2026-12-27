@@ -1,5 +1,6 @@
 import { useDropzone } from 'react-dropzone';
-import { Camera, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
+import { ShotBadges } from '../Stickers';
 import { useLocale } from '../../lib/i18n';
 import { isImageFile, isVideoFile } from '../../lib/media';
 
@@ -36,7 +37,7 @@ export function FileUpload({ files, max, progress, onAdd, onRemove }: {
         } ${full ? 'opacity-50' : 'cursor-pointer'} ${files.length ? 'py-4' : 'py-8'}`}
       >
         <input {...getInputProps({ accept: 'image/*,video/*' })} />
-        <span className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-surface text-accent"><Camera size={20} aria-hidden="true" /></span>
+        <ShotBadges className="h-16 w-auto" />
         <span className="mt-3 text-body font-semibold text-ink">{t('Choose a photo or video')}</span>
         <span className="mt-0.5 text-caption text-muted">{t('Up to 5 files')}</span>
       </div>

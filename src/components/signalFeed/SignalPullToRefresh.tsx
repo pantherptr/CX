@@ -144,7 +144,7 @@ export function SignalPullToRefresh({ onRefresh, children }: { onRefresh: () => 
             style={{ height: Math.max(0, batY + 4) }}
           />
         )}
-        <span className="absolute left-1/2 block" style={{ width: BAT_W, ...batStyle }}>
+        <span className="pointer-events-none absolute left-1/2 block" style={{ width: BAT_W, ...batStyle }}>
           <RefreshBat spread={progress} flapping={refreshing && !flying} className="block w-full select-none" />
         </span>
       </div>
