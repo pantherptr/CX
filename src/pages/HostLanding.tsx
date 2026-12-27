@@ -9,13 +9,13 @@ import { CarFan } from '../components/home/CarFan';
 /** What a signed-out visitor sees at /list-your-car — the listing form
  *  itself needs an account, so instead of bouncing them straight to a
  *  login screen this explains the offer first. Every claim maps to a real
- *  part of the listing flow (see ListCar.tsx): you set the daily rate and
- *  receive it in full, pickup and/or delivery is your choice, and the
+ *  part of the listing flow (see ListCar.tsx): you set the daily rate (CX
+ *  keeps a commission), pickup and/or delivery is your choice, and the
  *  listing is four short steps. */
 const steps: RouteStep[] = [
   { icon: 'car', title: 'Your car', desc: 'Tell us the basics: make, model, year and what makes it special.', points: ['Pick it from the catalogue: make, model, version, colour', 'Add a few lines about what makes it yours'], image: '/home/road-vanquish-1000.webp', position: '50% 66%' },
   { icon: 'seal', title: 'Photos', desc: 'Show it at its best with clear, honest photos.', points: ['A side-profile cover photo, taken with our guide camera', 'More photos from every angle'], image: '/home/delivery-1122.webp', position: '50% 40%' },
-  { icon: 'coin', title: 'Pricing', desc: 'Set your daily rate and choose pickup, delivery, or both.', points: ['You set the price and receive it in full', 'Mark the exact pick-up spot on the map'], image: '/home/faster-1100.webp', position: '78% 55%' },
+  { icon: 'coin', title: 'Pricing', desc: 'Set your daily rate and choose pickup, delivery, or both.', points: ['You set the price; CX keeps a small commission', 'Mark the exact pick-up spot on the map'], image: '/home/faster-1100.webp', position: '78% 55%' },
   { icon: 'check', title: 'Review', desc: 'Check everything and publish when you are ready.', points: ['Our team looks at it first, usually within minutes', 'Then it is live for verified drivers'], image: '/home/book-1100.webp', position: '50% 50%' },
 ];
 

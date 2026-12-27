@@ -43,7 +43,7 @@ export function OwnersBento() {
       </Tile>
 
       <Tile className="md:col-start-1 md:row-start-2" delay={140}>
-        <Point icon="coin" text={t('You set the daily rate — and receive it in full')} />
+        <Point icon="coin" text={t('You set the daily rate')} />
       </Tile>
 
       <Tile className="col-span-2 md:col-span-1 md:col-start-3 md:row-span-2 md:row-start-1 min-h-[14rem] md:min-h-[18rem]" delay={100}>

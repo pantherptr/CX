@@ -49,7 +49,7 @@ const ROWS: Row[] = [
   ["Add a few lines about what makes it yours", "Aggiungi qualche riga su cosa la rende tua", "Adaugă câteva rânduri despre ce o face a ta", "Añade unas líneas sobre qué lo hace tuyo"],
   ["A side-profile cover photo, taken with our guide camera", "Una foto di copertina di profilo, scattata con la nostra fotocamera guidata", "O fotografie de copertă din profil, făcută cu camera noastră ghidată", "Una foto de portada de perfil, hecha con nuestra cámara guiada"],
   ["More photos from every angle", "Altre foto da ogni angolo", "Mai multe fotografii din toate unghiurile", "Más fotos desde todos los ángulos"],
-  ["You set the price and receive it in full", "Il prezzo lo fissi tu e lo ricevi per intero", "Tu stabilești prețul și îl primești integral", "Tú pones el precio y lo recibes completo"],
+  ["You set the price; CX keeps a small commission", "Il prezzo lo fissi tu; CX trattiene una piccola commissione", "Tu stabilești prețul; CX reține un mic comision", "Tú pones el precio; CX retiene una pequeña comisión"],
   ["Mark the exact pick-up spot on the map", "Segna sulla mappa il punto di ritiro esatto", "Marchează pe hartă punctul exact de ridicare", "Marca en el mapa el punto exacto de recogida"],
   ["Our team looks at it first, usually within minutes", "Prima la guarda il nostro team, di solito in pochi minuti", "Echipa noastră o verifică mai întâi, de obicei în câteva minute", "Primero la revisa nuestro equipo, normalmente en minutos"],
   ["Then it is live for verified drivers", "Poi è online per i guidatori verificati", "Apoi este live pentru șoferii verificați", "Luego queda activo para conductores verificados"],
@@ -965,7 +965,7 @@ const ROWS: Row[] = [
   ['Your car is parked. It could be earning.', 'La tua auto è ferma. Potrebbe farti guadagnare.', 'Mașina ta stă parcată. Ar putea câștiga.', 'Tu coche está aparcado. Podría estar ganando dinero.'],
   ['Share the car you love with drivers who will treat it right. Set your own price, decide how it is handed over, and stay in control of every trip.', 'Condividi l’auto che ami con guidatori che la tratteranno bene. Scegli il tuo prezzo, decidi come consegnarla e mantieni il controllo di ogni viaggio.', 'Împărtășește mașina pe care o iubești cu șoferi care o vor trata cum se cuvine. Stabilește-ți prețul, decide cum este predată și păstrează controlul asupra fiecărei călătorii.', 'Comparte el coche que amas con conductores que lo cuidarán. Fija tu precio, decide cómo se entrega y mantén el control de cada viaje.'],
   ['How hosting works', 'Come funziona l’hosting', 'Cum funcționează găzduirea', 'Cómo funciona ser anfitrión'],
-  ['You set the daily rate — and receive it in full', 'Decidi tu la tariffa giornaliera e la ricevi per intero', 'Tu stabilești tariful zilnic — și îl primești integral', 'Tú fijas la tarifa diaria y la recibes completa'],
+  ['You set the daily rate', 'Decidi tu la tariffa giornaliera', 'Tu stabilești tariful zilnic', 'Tú fijas la tarifa diaria'],
   ['Offer pickup, delivery, or both', 'Offri ritiro, consegna o entrambi', 'Oferă preluare, livrare sau ambele', 'Ofrece recogida, entrega o ambas'],
   ['Verified renters, protection on every trip', 'Noleggiatori verificati, protezione su ogni viaggio', 'Chiriași verificați, protecție la fiecare călătorie', 'Conductores verificados, protección en cada viaje'],
 
