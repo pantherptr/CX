@@ -13,10 +13,9 @@ import { fetchMySubmissions, submitContent, type MySubmission } from '../../lib/
 
 const MAX_FILES = 5;
 const STATUS = { pending: 'Waiting for CX', published: 'Published', declined: 'Not picked this time' } as const;
-const STEPS = ['You send it', 'CX picks', 'It goes on SIGNAL'] as const;
 
 function Thumb({ path }: { path?: string }) {
-  const box = 'h-11 w-11 shrink-0 rounded-xl bg-panel object-cover';
+  const box = 'h-9 w-9 shrink-0 rounded-xl bg-panel object-cover';
   if (!path) return <span className={box} />;
   const url = supabase.storage.from('empire-post-media').getPublicUrl(path).data.publicUrl;
   return mediaKindFromPath(path) === 'video'
@@ -70,32 +69,20 @@ export function SignalSubmitCard({ userId }: { userId: string }) {
   };
 
   return (
-    <div className="card mb-3 p-4">
-      <div className="flex items-center gap-3.5">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent-bright/15 text-accent"><Icon name="camera" size={22} /></span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-display text-lead font-semibold leading-tight text-ink">{t('Send us your shot')}</span>
-          <span className="mt-0.5 block text-detail text-muted">{t('CX publishes the best ones, with your profile.')}</span>
+    <div className="mb-3 rounded-[26px] border border-accent-bright/30 bg-gradient-to-r from-accent-bright/15 via-accent-bright/5 to-transparent p-2.5">
+      <button type="button" onClick={() => setOpen(true)} className="pressable flex w-full items-center gap-3 pl-2.5 text-left">
+        <span className="min-w-0 flex-1 py-1">
+          <span className="block font-display text-body font-semibold leading-tight tracking-tight text-ink">{t('Send us your shot')}</span>
+          <span className="mt-0.5 block text-caption text-muted">{t('CX publishes the best ones, with your profile.')}</span>
         </span>
-      </div>
-
-      <ol className="mt-4 grid grid-cols-3 gap-2">
-        {STEPS.map((step, i) => (
-          <li key={step} className="border-t-2 border-line pt-2 first:border-accent-bright">
-            <span className="block text-caption font-semibold tabular-nums text-accent">{i + 1}</span>
-            <span className="block text-caption text-ink-soft">{t(step)}</span>
-          </li>
-        ))}
-      </ol>
-
-      <button type="button" onClick={() => setOpen(true)} className="btn btn-primary mt-4 w-full">
-        <Icon name="plus" size={17} />
-        {t('Choose a photo or video')}
+        <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent-bright text-black">
+          <Icon name="camera" size={21} />
+        </span>
       </button>
 
       {mine.length > 0 && (
-        <ul className="mt-4 space-y-2 border-t border-line pt-3">
-          {mine.slice(0, 3).map((s) => (
+        <ul className="mt-2.5 border-t border-line px-1 pt-2.5">
+          {mine.slice(0, 1).map((s) => (
             <li key={s.id} className="flex items-center gap-3">
               <Thumb path={s.mediaPaths[0]} />
               <span className="min-w-0 flex-1 text-caption text-muted">{new Date(s.createdAt).toLocaleDateString(uiLocale(), { day: 'numeric', month: 'short' })}</span>
