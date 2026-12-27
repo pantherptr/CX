@@ -2,14 +2,13 @@ import { BlurText } from '../ui/blur-text';
 import { Link } from 'react-router-dom';
 import { Icon, type IconName } from '../Icon';
 import { SignalBarLogo } from '../SignalBarLogo';
-import { SpotlightLogo } from '../SpotlightLogo';
 import { useLocale } from '../../lib/i18n';
 import { useAlwaysDarkChrome } from '../../lib/theme';
 
 const FEATURES: { icon: IconName; title: string; body: string }[] = [
   { icon: 'shield', title: 'Official updates', body: 'News, announcements and new cars, straight from the CX team.' },
-  { icon: 'users', title: 'A community on the road', body: 'Drivers and hosts sharing trips, cars and moments.' },
-  { icon: 'sparkles', title: 'Spotlight', body: 'The most beautiful work, picked by CX.' },
+  { icon: 'camera', title: 'Send us your shot', body: 'A photo or a video of your best moment. The CX team looks at it.' },
+  { icon: 'users', title: 'Picked by CX', body: 'The chosen ones go out in Community, signed by you & CX.' },
 ];
 
 /** What a signed-out visitor sees on /signal: a quiet, editorial landing page — the mark, one clear
@@ -50,17 +49,13 @@ export function SignalGate() {
       <main className="relative mx-auto grid w-full max-w-6xl flex-1 content-center gap-8 px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-4 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-16 lg:gap-y-8 lg:py-10">
         {/* the message and the two actions */}
         <section className="order-2 text-center lg:order-1 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center lg:text-left">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-micro font-semibold uppercase tracking-[0.26em] text-accent-bright">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent-bright shadow-[0_0_10px_rgba(0,212,71,0.9)]" aria-hidden="true" />
-            {t('CX Signal')}
-          </p>
           <BlurText
             as="h1"
-            text={t('The official voice of CX Rent.')}
-            className="mt-5 block font-display text-[2.35rem] font-semibold leading-[1.04] tracking-[-0.02em] text-balance sm:text-5xl lg:text-[3.6rem]"
+            text={t('CX news. Your shots.')}
+            className="block font-display text-[2.35rem] font-semibold leading-[1.04] tracking-[-0.02em] text-balance sm:text-5xl lg:text-[3.6rem]"
           />
           <p className="mx-auto mt-5 max-w-md text-[1.0625rem] leading-relaxed text-on-noir-muted lg:mx-0">
-            {t('News, announcements and new cars, straight from the team.')}
+            {t('Send us a photo or a video: the team picks the best ones and publishes them with your name.')}
           </p>
 
           <div className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 sm:max-w-md sm:flex-row lg:mx-0">
@@ -69,7 +64,7 @@ export function SignalGate() {
               state={{ from: { pathname: '/signal' } }}
               className="btn btn-accent-bright btn-lg min-h-14 flex-1 justify-center"
             >
-              {t('Sign In')} <Icon name="arrowRight" size={17} />
+              {t('Sign in')} <Icon name="arrowRight" size={17} />
             </Link>
             <Link
               to="/signup"
@@ -95,7 +90,7 @@ export function SignalGate() {
             {FEATURES.map((f, i) => (
               <li key={f.title} className={`flex items-start gap-4 px-5 py-4 text-left ${i > 0 ? 'border-t border-white/10' : ''}`}>
                 <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-accent-bright/12 text-accent-bright ring-1 ring-accent-bright/25">
-                  {f.title === 'Spotlight' ? <SpotlightLogo size={32} /> : <Icon name={f.icon} size={18} />}
+                  <Icon name={f.icon} size={18} />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[15px] font-semibold leading-snug text-on-noir">{t(f.title)}</span>

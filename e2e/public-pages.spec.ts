@@ -67,7 +67,7 @@ test('dark mode: page background is dark', async ({ page }) => {
 
 test('SIGNAL gate (signed out) is dark even in the light theme: no white strip above it', async ({ page }) => {
   await open(page, '/signal', 'light');
-  await expect(page.getByText(/official voice/i).first()).toBeVisible();
+  await expect(page.getByText(/your shots|tuoi scatti/i).first()).toBeVisible();
   const colours = await page.evaluate(() => ({
     html: getComputedStyle(document.documentElement).backgroundColor,
     body: getComputedStyle(document.body).backgroundColor,
