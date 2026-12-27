@@ -46,7 +46,7 @@ function Letters({ text, from = 0 }: { text: string; from?: number }) {
 }
 
 /** A heading that sets its own font size so the single-line text fills its box exactly, whatever the
- *  language (English is longer than Italian). Below `sm` the phone layout (two lines, vw sizes) is kept. */
+ *  language (English is longer than Italian). */
 function FitHeading({ as: Tag, className, style, max, ariaHidden, children }: {
   as: 'h1' | 'p'; ariaHidden?: boolean; className: string; style?: CSSProperties; max: number; children: ReactNode;
 }) {
@@ -55,13 +55,12 @@ function FitHeading({ as: Tag, className, style, max, ariaHidden, children }: {
     const el = ref.current;
     if (!el) return;
     const fit = () => {
-      if (window.innerWidth < 640) { el.style.fontSize = ''; return; }
       const avail = el.clientWidth;
       el.style.fontSize = '100px';
       const line = el.querySelector<HTMLElement>('[data-fit]');
       const w = line?.scrollWidth ?? 0;
       if (!avail || !w) { el.style.fontSize = ''; return; }
-      el.style.fontSize = `${Math.min(max, (avail / w) * 100 * 0.94)}px`;
+      el.style.fontSize = `${Math.min(max, (avail / w) * 100 * 0.96)}px`;
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -112,7 +111,7 @@ export default function Home() {
   }, [theme]);
   const { cars: allCars } = useCars();
 
-  // The hero has a little depth: headline, car and ghost line drift by different amounts as you scroll.
+  // The hero car drifts a few pixels as you scroll.
   const stageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = stageRef.current;
@@ -179,11 +178,9 @@ export default function Home() {
 
   return (
     <div>
-      {/* ================= HERO — calm type behind a cut-out car =================
-          Solid, upright display type (no skew, no gradient-clip) sits behind the car, which
-          breaks out in front of it (the cut-out is public/hero-car.webp). The section still pulls
-          itself up under the sticky header by the same amount as before (see Navbar), so nothing
-          else shifts. */}
+      {/* ================= HERO — one headline, the cut-out car, then the search =================
+          The car is public/hero-car.webp. The section pulls itself up under the sticky header by the
+          same amount as before (see Navbar). */}
       <section className="relative isolate -mt-[calc(4rem+env(safe-area-inset-top,0px))] overflow-hidden">
         <div
           aria-hidden
@@ -192,40 +189,37 @@ export default function Home() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 pb-16 pt-24 sm:px-8 sm:pt-28 lg:px-10">
-          {/* -------- The stage: word / car / word -------- */}
           <Reveal className="reveal-blur">
-            <div ref={stageRef} className="relative mx-auto aspect-[1/1.04] w-full select-none sm:aspect-[16/8]">
-              <FitHeading
-                as="h1"
-                max={160}
-                className="hero-par-up absolute inset-x-0 top-[3%] text-center font-display font-black uppercase leading-[0.84] tracking-[-0.03em] text-ink text-[14.5vw]"
-              >
-                <span className="sr-only">{t('Premium cars. Real local hosts.')}</span>
-                <span className="block sm:hidden"><Letters text={t('Premium')} /><br /><Letters text={t('cars.')} from={t('Premium').length} /></span>
-                <span data-fit className="hidden whitespace-nowrap sm:inline-block"><Letters text={t('Premium cars.')} /></span>
-              </FitHeading>
-              <FitHeading
-                as="p"
-                ariaHidden
-                max={140}
-                className="hero-par-down absolute inset-x-0 bottom-[0%] text-center font-display font-bold uppercase leading-[0.84] tracking-[-0.03em] text-ink-soft text-[12.5vw]"
-              >
-                <span className="block sm:hidden"><Letters text={t('Real local')} from={14} /><br /><Letters text={t('hosts.')} from={14 + t('Real local').length} /></span>
-                <span data-fit className="hidden whitespace-nowrap sm:inline-block"><Letters text={t('Real local hosts.')} from={14} /></span>
-              </FitHeading>
+            <p className="text-balance text-center text-label font-semibold uppercase tracking-[0.14em] text-muted">
+              {t('Wherever there’s a road, there’s a CX.')}
+            </p>
+            {/* The first line fills the width; the second is sized from it, so the two keep their order. */}
+            <FitHeading
+              as="h1"
+              max={108}
+              className="mt-3 text-center font-display text-[12vw] font-black uppercase leading-[0.9] tracking-[-0.03em] text-ink"
+            >
+              <span className="sr-only">{t('Premium cars. Real local hosts.')}</span>
+              <span data-fit className="inline-block whitespace-nowrap"><Letters text={t('Premium cars.')} /></span>
+              <span aria-hidden className="mt-[0.2em] block text-[max(1.15rem,0.34em)] font-medium normal-case leading-tight tracking-[-0.01em] text-muted">
+                {t('Real local hosts.')}
+              </span>
+            </FitHeading>
+          </Reveal>
 
-              {/* A soft pool of green light behind the car (no rings), so it stands in a place */}
+          {/* -------- The car: it stands still, the lights switch on and the exhaust pops twice as the
+              page opens (CSS only, see .hero-car in index.css). -------- */}
+          <Reveal delay={80} className="reveal-blur">
+            <div ref={stageRef} className="relative mx-auto mt-4 w-full select-none sm:mt-5 sm:max-w-[600px]">
+              {/* A soft pool of green light behind the car, so it stands in a place */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute left-1/2 top-[52%] h-[72%] w-[94%] -translate-x-1/2 -translate-y-1/2 rounded-[50%]"
-                style={{ background: 'radial-gradient(closest-side, rgba(0,222,84,0.30), rgba(0,222,84,0.10) 55%, rgba(0,222,84,0) 78%)', filter: 'blur(14px)' }}
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[125%] w-full -translate-x-1/2 -translate-y-1/2 rounded-[50%]"
+                style={{ background: 'radial-gradient(closest-side, rgba(0,222,84,0.24), rgba(0,222,84,0.08) 55%, rgba(0,222,84,0) 78%)', filter: 'blur(14px)' }}
               />
-
-              {/* The car, in front of both: it stands still: lights switch on and the exhaust pops twice
-                  as the page opens (CSS only, see .hero-car in index.css). */}
               <div
-                className="hero-car absolute left-1/2 w-[96%] max-w-[1180px] -translate-x-1/2 -translate-y-1/2 sm:w-[68%]"
-                style={{ aspectRatio: '859 / 386', top: 'calc(50% + var(--hero-p, 0) * 14px)' }}
+                className="hero-car relative w-full"
+                style={{ aspectRatio: '859 / 386', top: 'calc(var(--hero-p, 0) * 14px)' }}
               >
                 <div className="hero-car-body relative h-full w-full">
                   <span aria-hidden className="hero-shadow" />
@@ -248,61 +242,29 @@ export default function Home() {
                   />
                 </div>
               </div>
-
-              {/* Captions, like the reference: a rule + two lines left, an icon + two lines right */}
-              <div className="absolute left-0 top-[41%] hidden max-w-[7.5rem] sm:block lg:max-w-[10rem]">
-                <span className="mb-2 block h-px w-12 bg-ink/60" />
-                <p className="text-label lg:text-detail font-semibold uppercase leading-snug tracking-wide text-ink">
-                  {t('Premium cars. Verified hosts.')}
-                </p>
-              </div>
-              <div className="absolute right-0 top-[41%] hidden max-w-[8.5rem] items-center gap-2 sm:flex lg:max-w-none lg:gap-2.5">
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-ink/25 text-ink"><Icon name="shield" size={18} /></span>
-                <p className="text-label font-semibold uppercase leading-snug tracking-wide text-ink lg:text-detail">
-                  {t('Protected trips')}
-                </p>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* -------- Two quiet facts, in the place the reference puts its price strip -------- */}
-          <Reveal delay={120}>
-            <div className="mt-5 grid grid-cols-2 divide-x divide-line overflow-hidden rounded-2xl border border-line bg-white/70 backdrop-blur sm:mt-8">
-              <div className="flex flex-col items-start gap-1 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:gap-y-1 sm:px-6">
-                <span className="text-label font-semibold uppercase tracking-[0.12em] text-ink-soft">{t('From')}</span>
-                <span className="flex items-baseline gap-2">
-                  <span className="font-display text-2xl font-bold text-accent sm:text-4xl">{cheapest != null ? eur(cheapest) : '—'}</span>
-                  <span className="text-detail text-muted">{t('/day')}</span>
-                </span>
-              </div>
-              <div className="flex flex-col items-start gap-1 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:gap-y-1 sm:px-6">
-                <span className="text-label font-semibold uppercase tracking-[0.12em] text-ink-soft">{t('Available')}</span>
-                <span className="font-display text-xl font-bold leading-tight text-accent sm:text-4xl">{t('Worldwide')}</span>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* -------- The line, then search, then the host button centred under the dates -------- */}
-          <Reveal delay={160} className="reveal-blur">
-            <div className="mt-8 flex justify-center sm:mt-12">
-              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-ink/10 bg-white/65 px-3 py-1.5 text-label font-semibold uppercase tracking-[0.12em] text-ink-soft shadow-hair backdrop-blur-md">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute h-1.5 w-1.5 animate-ping rounded-full bg-accent-bright/50" />
-                  <span className="relative h-1.5 w-1.5 rounded-full bg-accent-bright" />
-                </span>
-                {t('Wherever there’s a road, there’s a CX.')}
-              </span>
             </div>
           </Reveal>
 
           {/* -------- Search -------- */}
-          <Reveal delay={260}>
+          <Reveal delay={140}>
             <div className="mx-auto mt-6 w-full max-w-4xl">
               <SearchBar />
             </div>
           </Reveal>
 
-          <Reveal delay={360} className="reveal-blur">
+          <Reveal delay={200}>
+            <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-detail text-muted">
+              <li className="flex items-baseline gap-1.5">
+                {t('From')}
+                <span className="font-display text-lg font-bold text-accent">{cheapest != null ? eur(cheapest) : '—'}</span>
+                {t('/day')}
+              </li>
+              <li className="flex items-center gap-1.5"><Icon name="globe" size={16} />{t('Worldwide')}</li>
+              <li className="flex items-center gap-1.5"><Icon name="shield" size={16} />{t('Protected trips')}</li>
+            </ul>
+          </Reveal>
+
+          <Reveal delay={240}>
             <div className="mt-6 flex justify-center">
               <Link to="/list-your-car" className="btn btn-accent-bright btn-lg">
                 {t('List Your Car')} <Icon name="arrowRight" size={17} />

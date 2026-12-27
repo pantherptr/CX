@@ -55,7 +55,7 @@ test('home: the headline stays on one line on desktop, whatever the language', a
 
 test('home in Italian shows Italian copy', async ({ page }) => {
   await open(page, '/', 'light', 'IT');
-  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText(/chiavi/i);
+  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText(/auto premium/i);
 });
 
 test('dark mode: page background is dark', async ({ page }) => {
