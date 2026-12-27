@@ -55,7 +55,7 @@ export function SignalGate() {
             className="block font-display text-[2.35rem] font-semibold leading-[1.04] tracking-[-0.02em] text-balance sm:text-5xl lg:text-[3.6rem]"
           />
           <p className="mx-auto mt-5 max-w-md text-[1.0625rem] leading-relaxed text-on-noir-muted lg:mx-0">
-            {t('Send us a photo or a video: the team picks the best ones and publishes them with your name.')}
+            {t('Send us a photo or a video. If we pick it, we publish it with your name: more visibility and more popularity for you.')}
           </p>
 
           <div className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 sm:max-w-md sm:flex-row lg:mx-0">
