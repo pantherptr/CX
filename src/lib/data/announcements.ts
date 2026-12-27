@@ -4,11 +4,12 @@ import { supabase } from '../supabase';
  * System announcements (migration 0135): the team writes once, the message lands in people's inbox as a plain
  * notice. Sending is the `send_system_announcement` RPC (Owner / Admin only, checked in the database).
  */
-export type AnnouncementAudience = 'all' | 'hosts' | 'clients' | 'team' | 'people';
+export type AnnouncementAudience = 'all' | 'hosts' | 'renters' | 'clients' | 'team' | 'people';
 
 export const AUDIENCES: { id: AnnouncementAudience; label: string; hint: string }[] = [
   { id: 'all', label: 'Everyone', hint: 'Every member of CX' },
   { id: 'hosts', label: 'Hosts', hint: 'People who list cars' },
+  { id: 'renters', label: 'All clients', hint: 'Every member who is not a host, verified or not' },
   { id: 'clients', label: 'Verified clients', hint: 'Renters with a verified profile' },
   { id: 'team', label: 'Team', hint: 'Owner and admins' },
   { id: 'people', label: 'Chosen people', hint: 'Pick the people yourself' },
