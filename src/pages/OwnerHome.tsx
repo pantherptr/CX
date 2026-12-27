@@ -35,6 +35,7 @@ import { uiLocale } from '../lib/i18n/uiLocale';
  */
 
 const QUICK_ACTIONS: { label: string; icon: IconName; to: string }[] = [
+  { label: 'SIGNAL inbox', icon: 'camera', to: '/owner?tab=submissions' },
   { label: 'Manage Hosts', icon: 'users', to: '/owner?tab=hosts' },
   { label: 'Manage Clients', icon: 'user', to: '/owner?tab=users' },
   { label: 'Manage Cars', icon: 'cars', to: '/owner?tab=vehicles' },

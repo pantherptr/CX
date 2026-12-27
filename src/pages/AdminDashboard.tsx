@@ -21,6 +21,7 @@ type Tab = 'verifications' | 'users' | 'bookings' | 'cars' | 'spotlight' | 'ads'
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: 'verifications', label: 'Verifications', icon: 'shield' },
+  { id: 'submissions', label: 'SIGNAL inbox', icon: 'camera' },
   { id: 'users', label: 'Users', icon: 'users' },
   { id: 'bookings', label: 'Bookings', icon: 'trips' },
   { id: 'review', label: 'Review', icon: 'checkCircle' },
@@ -32,7 +33,6 @@ const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: 'announcements', label: 'Announcements', icon: 'bell' },
   { id: 'cases', label: 'Cases', icon: 'pin' },
   { id: 'media', label: 'Media', icon: 'image' },
-  { id: 'submissions', label: 'SIGNAL inbox', icon: 'camera' },
   { id: 'catalog', label: 'Catalog', icon: 'cars' },
   { id: 'signal-demo', label: 'Signal Demo', icon: 'sparkles' },
 ];

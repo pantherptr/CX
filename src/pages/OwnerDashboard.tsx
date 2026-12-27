@@ -18,6 +18,7 @@ import {
 import { AnnouncementsPanel } from '../components/admin/AnnouncementsPanel';
 import { CasesPanel } from '../components/admin/CasesPanel';
 import { MediaPanel } from '../components/admin/MediaPanel';
+import { SubmissionsPanel } from '../components/admin/SubmissionsPanel';
 import { VerificationsPanel, UsersPanel, BookingsPanel, Avatar, fmtDate, StatTile, monthBuckets } from '../components/admin/panels';
 import {
   fetchAllUsers,
@@ -74,7 +75,7 @@ import { uiLocale } from '../lib/i18n/uiLocale';
  * real audit trail of every privileged action taken here.
  */
 
-export type OwnerTab =
+export type OwnerTab = | 'submissions'
   | 'overview'
   | 'hosts'
   | 'vehicles'
@@ -95,6 +96,7 @@ type Tab = OwnerTab;
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: 'overview', label: 'Overview', icon: 'grid' },
+  { id: 'submissions', label: 'SIGNAL inbox', icon: 'camera' },
   { id: 'hosts', label: 'Hosts', icon: 'users' },
   { id: 'vehicles', label: 'Vehicles', icon: 'cars' },
   { id: 'bookings', label: 'Bookings', icon: 'trips' },
@@ -1513,6 +1515,7 @@ export default function OwnerDashboard() {
         {tab === 'announcements' && <AnnouncementsPanel />}
         {tab === 'cases' && <CasesPanel />}
         {tab === 'media' && <MediaPanel />}
+        {tab === 'submissions' && <SubmissionsPanel />}
         {tab === 'contact' && <ContactGuardPanel onOpenMonitor={() => setTab('monitor')} onOpenCount={setOpenFlags} />}
         {tab === 'monitor' && <MonitorPanel />}
         {tab === 'activity' && <ActivityPanel />}
