@@ -18,7 +18,6 @@ import { Icon, type IconName } from '../components/Icon';
 import { SearchBar } from '../components/SearchBar';
 import { SectionHead } from '../components/primitives';
 import { Reveal } from '../components/motion';
-import { FindCarDeck } from '../components/FindCarDeck';
 import { ConciergeLauncher, ConciergeMark } from '../components/Concierge';
 import { useCars } from '../lib/data/cars';
 import { eur } from '../lib/format';
@@ -274,7 +273,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= SWIPE — find your car by swiping (+ a small invite to X) ================= */}
+      {/* ================= LAUNCH HOLD — the phone with the countdown, only while the site is on hold ================= */}
       {LAUNCH_HOLD ? (
         <PhoneScrollHero
           titleComponent={
@@ -306,20 +305,9 @@ export default function Home() {
           </div>
         </PhoneScrollHero>
       ) : (
-      <section className="container-page section-tight">
-        <div className="mx-auto max-w-md sm:max-w-lg">
-          <p className="eyebrow">{t('Swipe to find')}</p>
-          <BlurText as="h2" className="mt-3 font-display text-[2.15rem] font-semibold leading-[1.04] tracking-[-0.028em] text-ink text-balance sm:text-[3rem]" text={t('Find your car by swiping.')} />
-          <p className="mt-3 text-copy leading-relaxed text-muted">
-            {t('Swipe right to save a car, left to skip it. Tap View to see it.')}
-          </p>
-          <div className="mt-7 -mx-5">
-            <FindCarDeck />
-          </div>
-          <Link to="/browse" className="btn btn-lg mt-6 border border-line-strong bg-surface text-ink">
-            {t('Browse all cars')} <Icon name="arrowRight" size={17} />
-          </Link>
-          <ConciergeLauncher className="mt-4 flex w-full items-center gap-3 rounded-2xl bg-surface p-3 text-left shadow-hair ring-1 ring-black/[0.05] transition-transform active:scale-[0.99]">
+        /* the swipe deck lives in Browse; here only the way to ask X stays */
+        <div className="container-page">
+          <ConciergeLauncher className="mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl bg-surface p-3 text-left shadow-hair ring-1 ring-black/[0.05] transition-transform active:scale-[0.99]">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-panel"><ConciergeMark size={32} /></span>
             <span className="min-w-0 flex-1">
               <span className="block text-[15px] font-semibold text-ink">{t('Not sure which one? Ask X')}</span>
@@ -328,7 +316,6 @@ export default function Home() {
             <Icon name="chevronRight" size={16} className="shrink-0 text-faint" />
           </ConciergeLauncher>
         </div>
-      </section>
       )}
 
       {/* ================= HOW IT WORKS — four real steps (the last one is the delivery), one glance ================= */}
