@@ -6,11 +6,22 @@ import { useApp } from '../../lib/store';
 import { useLocale } from '../../lib/i18n';
 import { uiLocale } from '../../lib/i18n/uiLocale';
 import { isImageFile, isVideoFile } from '../../lib/media';
-import { uploadEmpirePostMedia } from '../../lib/data/empireFeed';
+import { uploadEmpirePostMedia, mediaKindFromPath } from '../../lib/data/empireFeed';
+import { supabase } from '../../lib/supabase';
 import { fetchMySubmissions, submitContent, type MySubmission } from '../../lib/data/submissions';
 
 const MAX_FILES = 5;
 const STATUS = { pending: 'Waiting for CX', published: 'Published', declined: 'Not picked this time' } as const;
+const STEPS = ['You send it', 'CX picks', 'It goes on SIGNAL'] as const;
+
+function Thumb({ path }: { path?: string }) {
+  const box = 'h-11 w-11 shrink-0 rounded-xl bg-panel object-cover';
+  if (!path) return <span className={box} />;
+  const url = supabase.storage.from('empire-post-media').getPublicUrl(path).data.publicUrl;
+  return mediaKindFromPath(path) === 'video'
+    ? <video src={url} muted playsInline preload="metadata" className={box} />
+    : <img src={url} alt="" loading="lazy" className={box} />;
+}
 
 /** Where a member's composer used to be: send your best photo / video, CX publishes the ones it picks. */
 export function SignalSubmitCard({ userId }: { userId: string }) {
@@ -55,25 +66,39 @@ export function SignalSubmitCard({ userId }: { userId: string }) {
   };
 
   return (
-    <div className="card mb-3 p-3.5">
-      <button type="button" onClick={() => setOpen(true)} className="pressable flex w-full items-center gap-3 text-left">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-white"><Icon name="camera" size={19} /></span>
+    <div className="card mb-3 p-4">
+      <div className="flex items-center gap-3.5">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent-bright/15 text-accent"><Icon name="camera" size={22} /></span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-semibold text-ink">{t('Send us your shot')}</span>
-          <span className="block text-caption text-muted">{t('CX publishes the best ones, with your profile.')}</span>
+          <span className="block font-display text-lead font-semibold leading-tight text-ink">{t('Send us your shot')}</span>
+          <span className="mt-0.5 block text-detail text-muted">{t('CX publishes the best ones, with your profile.')}</span>
         </span>
-        <Icon name="chevronRight" size={16} className="shrink-0 text-faint" />
+      </div>
+
+      <ol className="mt-4 grid grid-cols-3 gap-2">
+        {STEPS.map((step, i) => (
+          <li key={step} className="border-t-2 border-line pt-2 first:border-accent-bright">
+            <span className="block text-caption font-semibold tabular-nums text-accent">{i + 1}</span>
+            <span className="block text-caption text-ink-soft">{t(step)}</span>
+          </li>
+        ))}
+      </ol>
+
+      <button type="button" onClick={() => setOpen(true)} className="btn btn-primary mt-4 w-full">
+        <Icon name="plus" size={17} />
+        {t('Choose a photo or video')}
       </button>
 
       {mine.length > 0 && (
-        <ul className="mt-3 space-y-1.5 border-t border-line pt-3">
+        <ul className="mt-4 space-y-2 border-t border-line pt-3">
           {mine.slice(0, 3).map((s) => (
-            <li key={s.id} className="flex items-center justify-between gap-3 text-caption">
-              <span className="text-muted">{t('Your shot')} · {new Date(s.createdAt).toLocaleDateString(uiLocale(), { day: 'numeric', month: 'short' })}</span>
+            <li key={s.id} className="flex items-center gap-3">
+              <Thumb path={s.mediaPaths[0]} />
+              <span className="min-w-0 flex-1 text-caption text-muted">{new Date(s.createdAt).toLocaleDateString(uiLocale(), { day: 'numeric', month: 'short' })}</span>
               {s.status === 'published' && s.postId ? (
-                <Link to={`/signal/post/${s.postId}`} className="font-semibold text-accent">{t(STATUS.published)}</Link>
+                <Link to={`/signal/post/${s.postId}`} className="inline-flex min-h-11 items-center gap-1 text-caption font-semibold text-accent">{t(STATUS.published)}<Icon name="chevronRight" size={14} /></Link>
               ) : (
-                <span className="font-semibold text-ink-soft">{t(STATUS[s.status])}</span>
+                <span className="rounded-full border border-line px-2.5 py-1 text-caption font-semibold text-ink-soft">{t(STATUS[s.status])}</span>
               )}
             </li>
           ))}
@@ -86,32 +111,40 @@ export function SignalSubmitCard({ userId }: { userId: string }) {
           <p className="mt-1 text-detail text-muted">{t('Your best photos or a video. If CX picks it, it goes on SIGNAL with your profile.')}</p>
 
           <input ref={input} type="file" accept="image/*,video/*" multiple className="sr-only" onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            {files.map(({ file, url }) => (
-              <div key={url} className="relative aspect-square overflow-hidden rounded-xl bg-panel">
-                {isVideoFile(file) ? <video src={url} muted playsInline className="h-full w-full object-cover" /> : <img src={url} alt="" className="h-full w-full object-cover" />}
-                <button type="button" onClick={() => remove(url)} aria-label={t('Remove')} className="absolute right-1 top-1 grid h-8 w-8 place-items-center rounded-full bg-black/60 text-white">
-                  <Icon name="x" size={14} />
+          {files.length === 0 ? (
+            <button type="button" onClick={() => input.current?.click()} className="pressable mt-4 flex w-full flex-col items-center gap-3 rounded-2xl border border-dashed border-line-strong bg-panel/50 px-4 py-9 text-center">
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-accent-bright/15 text-accent"><Icon name="camera" size={25} /></span>
+              <span className="text-body font-semibold text-ink">{t('Choose a photo or video')}</span>
+              <span className="text-caption text-muted">{t('Up to 5 files')}</span>
+            </button>
+          ) : (
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              {files.map(({ file, url }) => (
+                <div key={url} className="relative aspect-square overflow-hidden rounded-xl bg-panel">
+                  {isVideoFile(file) ? <video src={url} muted playsInline className="h-full w-full object-cover" /> : <img src={url} alt="" className="h-full w-full object-cover" />}
+                  <button type="button" onClick={() => remove(url)} aria-label={t('Remove')} className="absolute right-0 top-0 grid h-11 w-11 place-items-center text-white">
+                    <span className="grid h-7 w-7 place-items-center rounded-full bg-black/65"><Icon name="x" size={14} /></span>
+                  </button>
+                </div>
+              ))}
+              {files.length < MAX_FILES && (
+                <button type="button" onClick={() => input.current?.click()} className="pressable grid aspect-square place-items-center rounded-xl border border-dashed border-line-strong text-ink-soft">
+                  <span className="flex flex-col items-center gap-1 text-caption font-semibold"><Icon name="plus" size={20} />{t('Add')}</span>
                 </button>
-              </div>
-            ))}
-            {files.length < MAX_FILES && (
-              <button type="button" onClick={() => input.current?.click()} className="pressable grid aspect-square place-items-center rounded-xl border border-dashed border-line-strong text-ink-soft">
-                <span className="flex flex-col items-center gap-1 text-caption font-semibold"><Icon name="plus" size={20} />{t('Add')}</span>
-              </button>
-            )}
-          </div>
+              )}
+            </div>
+          )}
 
           <label htmlFor="submit-note" className="mt-4 block text-detail font-semibold text-ink">{t('A line about it (optional)')}</label>
-          <textarea id="submit-note" value={note} maxLength={500} rows={2} onChange={(e) => setNote(e.target.value)} className="input mt-1.5 w-full resize-none" />
+          <textarea id="submit-note" value={note} maxLength={500} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('Which car, where, when')} className="input mt-1.5 w-full resize-none" />
 
-          <label className="mt-3 flex items-start gap-3 text-detail text-ink-soft">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-current" />
+          <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl border border-line p-3 text-detail text-ink-soft">
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-accent-bright" />
             {t('This is my own content and CX may publish it on SIGNAL with my name.')}
           </label>
 
           <button type="button" onClick={send} disabled={sending || files.length === 0 || !consent} className="btn btn-primary mt-4 w-full">
-            {sending ? t('Sending…') : t('Send to CX')}
+            {sending ? t('Sending…') : files.length === 0 ? t('Add a photo first') : !consent ? t('Tick the box to send') : t('Send to CX')}
           </button>
         </div>
       </Modal>
