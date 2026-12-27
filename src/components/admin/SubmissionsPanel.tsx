@@ -9,7 +9,7 @@ import {
 
 const urlFor = (path: string) => supabase.storage.from('empire-post-media').getPublicUrl(path).data.publicUrl;
 
-/** What members sent for SIGNAL: publish it as CX (with their profile under it) or pass. */
+/** What members sent for SIGNAL: publish it in Community under their name, or pass. */
 export function SubmissionsPanel() {
   const { toast } = useApp();
   const [items, setItems] = useState<TeamSubmission[] | null>(null);
@@ -25,10 +25,10 @@ export function SubmissionsPanel() {
 
   const decide = async (id: string, publish: boolean) => {
     setBusy(id);
-    const r = await decideSubmission(id, publish, text[id] ?? '');
+    const r = await decideSubmission(id, publish, text[id] ?? items?.find((s) => s.id === id)?.note ?? '');
     setBusy(null);
     if (r.error) { toast({ title: 'Could not save', desc: r.error, icon: 'info' }); return; }
-    toast({ title: publish ? 'Published on SIGNAL' : 'Passed', icon: 'checkCircle' });
+    toast({ title: publish ? 'Published in Community' : 'Passed', icon: 'checkCircle' });
     refresh();
   };
 
@@ -70,10 +70,10 @@ export function SubmissionsPanel() {
             )}
           </div>
           <div className="space-y-2 p-4">
-            <label htmlFor={`text-${s.id}`} className="block text-detail font-semibold text-ink">CX text (optional)</label>
-            <textarea id={`text-${s.id}`} rows={2} value={text[s.id] ?? ''} onChange={(e) => setText((t) => ({ ...t, [s.id]: e.target.value }))} className="input w-full resize-none" />
+            <label htmlFor={`text-${s.id}`} className="block text-detail font-semibold text-ink">Post text (optional)</label>
+            <textarea id={`text-${s.id}`} rows={2} value={text[s.id] ?? s.note} onChange={(e) => setText((t) => ({ ...t, [s.id]: e.target.value }))} className="input w-full resize-none" />
             <div className="flex gap-2">
-              <button type="button" disabled={busy === s.id} onClick={() => decide(s.id, true)} className="btn btn-primary btn-sm flex-1">Publish as CX</button>
+              <button type="button" disabled={busy === s.id} onClick={() => decide(s.id, true)} className="btn btn-primary btn-sm flex-1">Publish in Community</button>
               <button type="button" disabled={busy === s.id} onClick={() => decide(s.id, false)} className="btn btn-secondary btn-sm">Pass</button>
             </div>
           </div>

@@ -89,7 +89,7 @@ export function SignalSubmitCard({ userId }: { userId: string }) {
               <Thumb path={s.mediaPaths[0]} />
               <span className="min-w-0 flex-1 text-caption text-muted">{new Date(s.createdAt).toLocaleDateString(uiLocale(), { day: 'numeric', month: 'short' })}</span>
               {s.status === 'published' && s.postId ? (
-                <Link to={`/signal/post/${s.postId}`} className="inline-flex min-h-11 items-center gap-1 text-caption font-semibold text-accent">{t(STATUS.published)}<Icon name="chevronRight" size={14} /></Link>
+                <Link to={`/signal/community/post/${s.postId}`} className="inline-flex min-h-11 items-center gap-1 text-caption font-semibold text-accent">{t(STATUS.published)}<Icon name="chevronRight" size={14} /></Link>
               ) : (
                 <span className="rounded-full border border-line px-2.5 py-1 text-caption font-semibold text-ink-soft">{t(STATUS[s.status])}</span>
               )}
