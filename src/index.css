@@ -1444,6 +1444,7 @@
   }
   .animate-page[data-nav='forward'] { animation: page-in-fwd 0.32s var(--ease-out-expo) backwards; }
   .animate-page[data-nav='back'] { animation: page-in-back 0.28s var(--ease-out-expo) backwards; }
+  .animate-page[data-nav='entry'] { animation: none; }
 
   /* Scroll-reveal: hidden until observed, then eases up into place */
   .reveal {

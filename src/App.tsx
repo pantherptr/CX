@@ -377,6 +377,11 @@ export default function App() {
   // state a remount would wipe (booking, listing a car, settings, sign-in).
   const [refreshNonce, setRefreshNonce] = useState(0);
   const pageNavType = useNavigationType();
+  // Entering the site is not a page change: until the person navigates (a PUSH), the first screen (and any
+  // redirect from it, e.g. / → /dashboard) appears in place, so the top bar does not slide in sideways.
+  const hasNavigated = useRef(false);
+  if (pageNavType === 'PUSH') hasNavigated.current = true;
+  const pageNav = !hasNavigated.current ? 'entry' : pageNavType === 'POP' ? 'back' : 'forward';
   useEffect(() => { setInSignal(SIGNAL_ROUTE.test(location.pathname)); }, [location.pathname]);
   // Title, description, canonical and noindex follow the route (a car page then sets its own, see CarDetails)
   const { t: tMeta, lang: metaLang } = useLocale();
@@ -407,7 +412,7 @@ export default function App() {
           white screen unrecovered. This one catches that case too. */}
       <ErrorBoundary>
       <MaintenanceGate>
-      <div key={`${pageKey}:${refreshNonce}`} data-nav={pageNavType === 'POP' ? 'back' : 'forward'} className={`animate-page ${bottomNavVisible && !/^\/messages/.test(location.pathname) ? 'pb-[calc(5rem+env(safe-area-inset-bottom,0px))]' : ''}`}>
+      <div key={`${pageKey}:${refreshNonce}`} data-nav={pageNav} className={`animate-page ${bottomNavVisible && !/^\/messages/.test(location.pathname) ? 'pb-[calc(5rem+env(safe-area-inset-bottom,0px))]' : ''}`}>
       {/* One boundary for every lazy route below. The fallback is
           deliberately quiet — a centred marque rather than a full-screen
           splash — because these chunks resolve in a few hundred ms on a
