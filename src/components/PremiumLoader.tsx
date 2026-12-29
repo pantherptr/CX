@@ -29,14 +29,11 @@ export function PremiumPageLoader({ size = 90, label = 'Loading' }: { size?: num
   );
 }
 
-/** Full-screen loading overlay — shown once per session while the app
- *  first boots. Off-white (no colour jump from the native launch screen or
- *  the pre-paint background in `index.html`). The CX letters are unveiled
- *  left-to-right out of a blur, then the green key slides out of the X and
- *  a light sweeps through the whole mark. A soft green bloom breathes
- *  behind it, and underneath a little road scene: a white car shoots
- *  across the road once, the dashes streaking past, and the site opens. No card, no
- *  numbers, no text. `hiding` fades and eases it out into the real app.
+/** Full-screen loading overlay — shown once per session while the app first boots. Off-white (no
+ *  colour jump from the native launch screen or the pre-paint background in `index.html`). The mark
+ *  rises into place, then the Home's own car drives in and holds the middle of its lane while the
+ *  dashes stream past; when the app is ready it drives away and the background fades. No card, no
+ *  numbers, no text.
  */
 export function PremiumInitialLoader({ hiding, onReady }: { hiding: boolean; onReady?: () => void }) {
   // The animation only starts once the artwork has actually loaded (or after a short
@@ -51,7 +48,8 @@ export function PremiumInitialLoader({ hiding, onReady }: { hiding: boolean; onR
   return (
     <div
       data-ready={ready}
-      className={`fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-hidden bg-bg transition-opacity duration-[380ms] ease-out ${
+      data-hiding={hiding}
+      className={`fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-hidden bg-bg transition-opacity duration-[260ms] delay-[220ms] ease-out ${
         hiding ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
       role="status"
@@ -60,27 +58,21 @@ export function PremiumInitialLoader({ hiding, onReady }: { hiding: boolean; onR
       <div
         aria-hidden="true"
         className="cx-bloom pointer-events-none absolute left-1/2 top-1/2 h-[120vmin] w-[120vmin] rounded-full"
-        style={{ background: 'radial-gradient(closest-side, rgba(0,212,71,0.16), rgba(0,212,71,0.05) 55%, transparent 100%)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(0,212,71,0.13), rgba(0,212,71,0.04) 55%, transparent 100%)' }}
       />
-      {/* the content leaves first (quick, a little smaller) and only then the background fades, so the logo and
-          the road never hang over the page that is arriving behind */}
-      <div className={`flex flex-col items-center transition-[opacity,transform] duration-150 ease-out ${hiding ? 'scale-95 opacity-0' : 'opacity-100'}`}>
-        <div className="relative" style={{ width: 'clamp(170px, 52vw, 270px)' }}>
-          <CxWordmark title="" className="cx-reveal block h-auto w-full text-ink" />
-        </div>
-        {/* The road: a strip of asphalt whose dashes stream past while the car
-            holds its place — it fades out at both ends so it never looks like a box. */}
-        <div className="cx-road relative mt-6" aria-hidden="true">
-          <div className="cx-road-strip absolute inset-x-0 top-1/2 h-[48px] -translate-y-1/2 overflow-hidden rounded-[16px] bg-[#23262b]">
-            <span className="absolute inset-x-0 top-[5px] h-px bg-white/25" />
-            <span className="absolute inset-x-0 bottom-[5px] h-px bg-white/25" />
-            <span className="cx-road-dashes absolute top-1/2 h-[2px] -translate-y-1/2" />
-            <span className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/[0.07] to-transparent" />
-          </div>
-          <div className="cx-car absolute left-1/2 top-1/2 w-[112px]">
-            <span className="cx-trail pointer-events-none absolute right-[86%] top-1/2 h-[7px] w-28 -translate-y-1/2 rounded-full" />
-            <span className="cx-beam pointer-events-none absolute left-[88%] top-1/2 h-10 w-24 -translate-y-1/2" />
-            <img src="/brand/loader-car.webp" alt="" draggable={false} className="cx-car-body relative block w-full select-none" onLoad={markLoaded} onError={markLoaded} />
+      <div style={{ width: 'clamp(150px, 44vw, 230px)' }} className={`transition-opacity duration-200 ${hiding ? 'opacity-0' : 'opacity-100'}`}>
+        <CxWordmark title="" className="cx-reveal block h-auto w-full text-ink" />
+      </div>
+      {/* The lane: two faded edges of dashes; the car between them */}
+      <div className="cx-road relative mt-7" aria-hidden="true">
+        <span className="cx-road-dashes top-0" />
+        <span className="cx-road-dashes bottom-0" />
+        <div className="cx-car-exit absolute inset-0 grid place-items-center">
+          <div className="cx-car relative">
+            <span className="cx-beam pointer-events-none absolute left-[94%] top-[12%] h-[34%] w-20" />
+            <span className="cx-beam pointer-events-none absolute bottom-[12%] left-[94%] h-[34%] w-20" />
+            {/* the artwork faces left: mirrored, so it drives to the right */}
+            <img src="/hero-car.webp?v=3" alt="" width={859} height={386} draggable={false} className="cx-car-body relative block h-auto w-full -scale-x-100 select-none" onLoad={markLoaded} onError={markLoaded} />
           </div>
         </div>
       </div>
