@@ -9,6 +9,11 @@ import type { Lang } from './countries';
 type Row = [en: string, it: string, ro: string, es: string];
 
 const ROWS: Row[] = [
+    ["Verify your profile — two minutes, and your badge builds trust.", "Verifica il tuo profilo: bastano due minuti e il badge dà fiducia.", "Verifică-ți profilul: durează două minute, iar insigna inspiră încredere.", "Verifica tu perfil: son dos minutos y la insignia genera confianza."],
+    ["A document needs a new photo — tap to see why.", "Serve una nuova foto di un documento: tocca per vedere perché.", "Un document are nevoie de o fotografie nouă: atinge ca să vezi de ce.", "Un documento necesita una foto nueva: toca para ver por qué."],
+    ["Add your driving licence to start renting.", "Aggiungi la patente per iniziare a noleggiare.", "Adaugă permisul de conducere ca să poți închiria.", "Añade tu permiso de conducir para empezar a alquilar."],
+    ["Finish your verification.", "Completa la verifica.", "Finalizează verificarea.", "Termina tu verificación."],
+    ["Your bookings will show up here as they happen.", "Le tue prenotazioni compariranno qui man mano.", "Rezervările tale vor apărea aici pe măsură ce le faci.", "Tus reservas aparecerán aquí a medida que las hagas."],
     ["Remove all my Saves", "Rimuovi tutti i miei Salva", "Elimină toate salvările mele", "Quitar todos mis Guardados"],
     ["Sample posts can’t be added to collections", "Gli esempi non si possono aggiungere alle collezioni", "Postările-exemplu nu pot fi adăugate în colecții", "Las publicaciones de ejemplo no se pueden añadir a colecciones"],
     ["Taps: doubling ×2", "Tocchi: raddoppia ×2", "Atingeri: dublează ×2", "Toques: duplica ×2"],
