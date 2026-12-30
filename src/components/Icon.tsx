@@ -12,9 +12,19 @@ import {
   Play, Volume2, VolumeX, Truck, Package, Tag,
   GitCompare, Target, Handshake, Building2, Plane,
   Bookmark, Share2, MoreHorizontal, Pencil, Trash2, Pin, Image, Eye, ThumbsUp,
-  SwitchCamera, EyeOff, House, Archive, Smartphone,
+  SwitchCamera, EyeOff, House, Archive, Smartphone, createLucideIcon,
   type LucideIcon,
 } from 'lucide-react';
+
+/** A low coupé seen from the side, drawn on Lucide's grid so it takes the same stroke as the rest. */
+const Coupe = createLucideIcon('coupe', [
+  ['path', { d: 'M5 16.5H3c-.6 0-1-.4-1-1v-1.6c0-.9.6-1.6 1.4-1.8L6.5 11.4 9 9c.6-.6 1.4-1 2.3-1h2.4c.9 0 1.7.4 2.3 1l2.3 2.5 2 .5c1 .3 1.7 1.1 1.7 2.1v1.4c0 .6-.4 1-1 1h-2', key: 'body' }],
+  ['path', { d: 'M9 16.5h6', key: 'sill' }],
+  ['path', { d: 'M6.5 11.5h11.8', key: 'belt' }],
+  ['path', { d: 'M12.5 8v3.5', key: 'pillar' }],
+  ['circle', { cx: '7', cy: '16.5', r: '2', key: 'rear' }],
+  ['circle', { cx: '17', cy: '16.5', r: '2', key: 'front' }],
+]);
 
 export type IconName =
   | 'search' | 'calendar' | 'pin' | 'star' | 'heart' | 'chevronDown' | 'chevronUp'
@@ -31,7 +41,7 @@ export type IconName =
   | 'minus' | 'truck' | 'package' | 'tag' | 'compare'
   | 'target' | 'handshake' | 'building' | 'plane'
   | 'bookmark' | 'share' | 'moreHorizontal' | 'edit' | 'trash' | 'pinned' | 'image' | 'eye' | 'eyeOff' | 'like'
-  | 'cameraFlip' | 'house' | 'archive' | 'smartphone';
+  | 'cameraFlip' | 'house' | 'archive' | 'smartphone' | 'coupe';
 
 /**
  * Every icon in the product renders through the same Lucide set — one
@@ -57,7 +67,7 @@ const LUCIDE: Record<Exclude<IconName, 'twitter' | 'instagram' | 'linkedin'>, Lu
   instant: Zap, snowflake: Snowflake, music: Music, apple: Apple, info: Info,
   verified: BadgeCheck, bag: Briefcase, trophy: Trophy, gift: Gift, pause: Pause,
   play: Play, volume: Volume2, volumeOff: VolumeX, minus: Minus,
-  truck: Truck, package: Package, tag: Tag, smartphone: Smartphone,
+  truck: Truck, package: Package, tag: Tag, smartphone: Smartphone, coupe: Coupe,
   compare: GitCompare,
   target: Target, handshake: Handshake, building: Building2, plane: Plane,
   bookmark: Bookmark, share: Share2, moreHorizontal: MoreHorizontal,

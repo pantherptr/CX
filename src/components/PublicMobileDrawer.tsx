@@ -14,7 +14,7 @@ import { useLocale } from '../lib/i18n';
 import { motion, AnimatePresence, useReducedMotion, SPRING_SMOOTH } from './motionKit';
 
 const LINK_ICON: Record<string, IconName> = {
-  '/browse': 'cars',
+  '/browse': 'coupe',
   '/how-it-works': 'route',
   '/list-your-car': 'key',
   '/about': 'info',
