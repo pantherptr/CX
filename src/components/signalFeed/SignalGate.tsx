@@ -8,7 +8,7 @@ import { useAlwaysDarkChrome } from '../../lib/theme';
 const FEATURES: { icon: IconName; title: string; body: string }[] = [
   { icon: 'shield', title: 'Official updates', body: 'News, announcements and new cars, straight from the CX team.' },
   { icon: 'camera', title: 'Send us your shot', body: 'A photo or a video of your best moment. The CX team looks at it.' },
-  { icon: 'users', title: 'Picked by CX', body: 'The chosen ones go out in Community, signed by you & CX.' },
+  { icon: 'users', title: 'Become the next Batman', body: 'The chosen ones go out in Community, signed by you & CX.' },
 ];
 
 /** What a signed-out visitor sees on /signal: a quiet, editorial landing page — the mark, one clear
