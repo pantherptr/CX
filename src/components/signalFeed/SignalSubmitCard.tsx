@@ -74,8 +74,8 @@ export function SignalSubmitCard({ userId }: { userId: string }) {
       <button type="button" onClick={() => setOpen(true)} className="pressable flex w-full items-center gap-3 pl-1 text-left">
         <ShotBadges className="h-11 w-auto shrink-0" />
         <span className="min-w-0 flex-1 py-1">
-          <span className="block font-display text-body font-semibold leading-tight tracking-tight text-ink">{t('Send us your shot')}</span>
-          <span className="mt-0.5 block text-caption text-muted">{t('CX publishes the best ones, with your profile.')}</span>
+          <span className="block font-display text-body font-semibold leading-tight tracking-tight text-ink">{t('Become the next Batman')}</span>
+          <span className="mt-0.5 block text-caption text-muted">{t('Send us your shot: CX publishes the best ones.')}</span>
         </span>
         <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-bright text-black">
           <Icon name="plus" size={19} />
