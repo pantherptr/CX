@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from '../motionKit';
 import { Icon } from '../Icon';
-import { VerifiedBadge } from '../primitives';
+import { SignalIdentityAvatar, SignalIdentityBadge } from '../signalFeed/SignalIdentityBadge';
+import { resolveSignalIdentity } from '../../lib/data/signalIdentity';
 import { useLocale } from '../../lib/i18n';
 
-interface Post { name: string; role: 'host' | 'client'; place: string; avatar: string; text: string; image: string; image2?: string; pos?: string; respected?: boolean; video?: string }
+interface Post { name: string; place: string; avatar: string; text: string; image: string; image2?: string; pos?: string; respected?: boolean; video?: string }
 const POSTS: Post[] = [
-  { name: 'Giulia', role: 'client', place: 'Milano · 2h', avatar: '/signal/av-giulia.webp', text: 'Fast & Furious, edizione Milano. Finestrini giù, la famiglia prima di tutto, niente freni. 🏁', image: '/signal/luca-drive.webp', video: '/signal/luca-drive.mp4', pos: '50% 50%' },
-  { name: 'Luca', role: 'client', place: 'Milano · 1d', avatar: '/signal/av-luca.webp', text: 'Pioggia sul vetro, lealtà sul sedile. Niente finto, niente show: solo quelli veri. 🖤', image: '/signal/luca3.webp', pos: '50% 62%' },
-  { name: 'Adam', role: 'host', place: 'San Pietroburgo', avatar: '/signal/av-adam.webp', text: 'Cattedrale di Kazan, San Pietroburgo. Volto coperto, nome conosciuto: il rispetto viene prima. 🖤', image: '/signal/adam-a.webp', image2: '/signal/adam-b.webp', pos: '50% 55%', respected: true },
+  { name: 'Giulia', place: 'Milano · 2h', avatar: '/signal/av-giulia.webp', text: 'Fast & Furious, edizione Milano. Finestrini giù, la famiglia prima di tutto, niente freni. 🏁', image: '/signal/luca-drive.webp', video: '/signal/luca-drive.mp4', pos: '50% 50%' },
+  { name: 'Luca', place: 'Milano · 1d', avatar: '/signal/av-luca.webp', text: 'Pioggia sul vetro, lealtà sul sedile. Niente finto, niente show: solo quelli veri. 🖤', image: '/signal/luca3.webp', pos: '50% 62%' },
+  { name: 'Adam', place: 'San Pietroburgo', avatar: '/signal/av-adam.webp', text: 'Cattedrale di Kazan, San Pietroburgo. Volto coperto, nome conosciuto: il rispetto viene prima. 🖤', image: '/signal/adam-a.webp', image2: '/signal/adam-b.webp', pos: '50% 55%', respected: true },
 ];
 
 /** A post's video: starts by itself (muted, as phones require), loops, and only runs while its card is on top and on screen. */
@@ -60,6 +61,8 @@ export function SignalDeck() {
   const [paused, setPaused] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  // Every post here is a picked shot, shown like in SIGNAL: the member first, CX with them.
+  const cx = resolveSignalIdentity('cx', '', null);
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   useEffect(() => {
@@ -117,10 +120,17 @@ export function SignalDeck() {
               onClick={() => { if (!isTop) setTop(i); }}
             >
               <div className="flex shrink-0 items-center gap-2.5 p-3.5">
-                <img src={p.avatar} alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-accent-bright/30" />
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1 text-detail font-semibold text-ink">{p.name} <VerifiedBadge role={p.role} size={14} /></span>
-                  <span className="block text-caption text-muted">{p.place}</span>
+                <span className="relative shrink-0">
+                  <img src={p.avatar} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
+                  <span aria-hidden className="absolute -bottom-1 -right-1.5 rounded-full ring-2 ring-surface">
+                    <SignalIdentityAvatar identity={cx} size={20} />
+                  </span>
+                </span>
+                <span className="min-w-0 flex-1 pl-1">
+                  <span translate="no" className="flex items-center gap-1.5 text-detail font-semibold text-ink">
+                    {p.name} <span className="font-normal text-muted">&amp;</span> {cx.name} <SignalIdentityBadge identity={cx} />
+                  </span>
+                  <span className="block truncate text-caption text-muted">{p.place} · {t('Picked by CX')}</span>
                 </span>
                 <Icon name="moreHorizontal" size={18} className="text-ink-soft" />
               </div>

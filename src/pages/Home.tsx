@@ -423,7 +423,7 @@ export default function Home() {
             </div>
             <SignalDeck />
           </div>
-          <div className="mt-12"><PostMarquee /></div>
+          <div className="mt-12"><PostMarquee picked /></div>
         </Reveal>
       </section>
 

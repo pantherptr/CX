@@ -12,7 +12,7 @@ const QUOTES: MarqueeQuote[] = [
   { name: 'Yusuf', place: 'Cairo', rtl: true, text: 'يلا بينا يا باشا، المفاتيح في إيدي والطريق كله بتاعنا 🏎️🔝' },
 ];
 
-function Card({ q }: { q: MarqueeQuote }) {
+function Card({ q, picked }: { q: MarqueeQuote; picked: boolean }) {
   const { t } = useLocale();
   return (
     <figure className="relative flex w-[17rem] shrink-0 flex-col gap-2.5 rounded-2xl border border-line bg-surface p-4">
@@ -22,9 +22,9 @@ function Card({ q }: { q: MarqueeQuote }) {
         ) : (
           <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0e3322] to-[#06120d] text-detail font-bold text-[#7dffa8] ring-1 ring-accent-bright/30">{q.name[0]}</span>
         )}
-        <figcaption className="min-w-0 text-detail font-semibold leading-tight text-ink">{q.name}<span className="block text-caption font-normal text-muted">{q.place}</span></figcaption>
+        <figcaption className="min-w-0 text-detail font-semibold leading-tight text-ink">{q.name}{picked && <span translate="no"> &amp; CX</span>}<span className="block text-caption font-normal text-muted">{q.place}{picked && <> · {t('Picked by CX')}</>}</span></figcaption>
       </div>
-      <blockquote dir={q.rtl ? 'rtl' : undefined} lang={q.rtl ? 'ar' : undefined} className={`line-clamp-3 text-ink-soft ${q.rtl ? 'text-[15px] leading-loose' : 'text-detail leading-relaxed'}`}>{q.text}</blockquote>
+      <blockquote translate={picked ? 'no' : undefined} dir={q.rtl ? 'rtl' : undefined} lang={q.rtl ? 'ar' : undefined} className={`line-clamp-3 text-ink-soft ${q.rtl ? 'text-[15px] leading-loose' : 'text-detail leading-relaxed'}`}>{q.text}</blockquote>
       {q.respected && (
         <span className="cx-marquee-stamp absolute bottom-2.5 right-3 -rotate-[8deg] rounded-md border-2 border-double border-accent-700/80 px-2 py-0.5 text-[11px] font-black uppercase tracking-[0.18em] text-accent-700">{t('Respected')}</span>
       )}
@@ -33,15 +33,15 @@ function Card({ q }: { q: MarqueeQuote }) {
 }
 
 /** Two rows of short SIGNAL posts that drift in opposite directions; they stop on hover or touch and with reduced motion. */
-export function PostMarquee({ quotes = QUOTES }: { quotes?: MarqueeQuote[] }) {
+export function PostMarquee({ quotes = QUOTES, picked = false }: { quotes?: MarqueeQuote[]; picked?: boolean }) {
   const half = Math.ceil(quotes.length / 2);
   const row = (reverse: boolean, items: MarqueeQuote[]) => (
     <div className="cx-marquee group flex overflow-hidden" aria-hidden={reverse}>
       <div className={`cx-marquee-track flex shrink-0 gap-3 pr-3 ${reverse ? 'cx-marquee-rev' : ''}`}>
-        {[...items, ...items].map((q, i) => <Card key={`${q.name}-${i}`} q={q} />)}
+        {[...items, ...items].map((q, i) => <Card key={`${q.name}-${i}`} q={q} picked={picked} />)}
       </div>
       <div aria-hidden className={`cx-marquee-track flex shrink-0 gap-3 pr-3 ${reverse ? 'cx-marquee-rev' : ''}`}>
-        {[...items, ...items].map((q, i) => <Card key={`${q.name}-b${i}`} q={q} />)}
+        {[...items, ...items].map((q, i) => <Card key={`${q.name}-b${i}`} q={q} picked={picked} />)}
       </div>
     </div>
   );
