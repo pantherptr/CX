@@ -2,13 +2,14 @@ import { BlurText } from '../ui/blur-text';
 import { Link } from 'react-router-dom';
 import { Icon, type IconName } from '../Icon';
 import { SignalBarLogo } from '../SignalBarLogo';
+import { ChromeBat } from '../CxBatIntro';
 import { useLocale } from '../../lib/i18n';
 import { useAlwaysDarkChrome } from '../../lib/theme';
 
-const FEATURES: { icon: IconName; title: string; body: string }[] = [
+const FEATURES: { icon: IconName | 'bat'; title: string; body: string }[] = [
   { icon: 'shield', title: 'Official updates', body: 'News, announcements and new cars, straight from the CX team.' },
   { icon: 'camera', title: 'Send us your shot', body: 'A photo or a video of your best moment. The CX team looks at it.' },
-  { icon: 'users', title: 'Become the next Batman', body: 'The chosen ones go out in Community, signed by you & CX.' },
+  { icon: 'bat', title: 'Become the next Batman', body: 'The chosen ones go out in Community, signed by you & CX.' },
 ];
 
 /** What a signed-out visitor sees on /signal: a quiet, editorial landing page — the mark, one clear
@@ -90,7 +91,7 @@ export function SignalGate() {
             {FEATURES.map((f, i) => (
               <li key={f.title} className={`flex items-start gap-4 px-5 py-4 text-left ${i > 0 ? 'border-t border-white/10' : ''}`}>
                 <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-accent-bright/12 text-accent-bright ring-1 ring-accent-bright/25">
-                  <Icon name={f.icon} size={18} />
+                  {f.icon === 'bat' ? <ChromeBat className="h-auto w-8" /> : <Icon name={f.icon} size={18} />}
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[15px] font-semibold leading-snug text-on-noir">{t(f.title)}</span>
