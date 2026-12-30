@@ -57,7 +57,8 @@ export function startDomTranslator(dict: Dictionary): () => void {
   };
 
   const skipped = (el: Element | null): boolean => {
-    for (let n: Element | null = el; n; n = n.parentElement) {
+    // <html translate="no"> (index.html) is for the browser's own translator, not for this one: stop below it.
+    for (let n: Element | null = el; n && n !== document.documentElement; n = n.parentElement) {
       if (SKIP_TAGS.has(n.tagName.toUpperCase()) || n.getAttribute('translate') === 'no' || n.hasAttribute('data-notranslate')) return true;
     }
     return false;

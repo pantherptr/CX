@@ -58,6 +58,12 @@ test('home in Italian shows Italian copy', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 }).first()).toContainText(/auto premium/i);
 });
 
+test('pages without t() calls are translated too (the page-wide translator is on)', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('cx-country', 'IT'));
+  await page.goto('/about');
+  await expect(page.locator('h1')).toHaveText(/muoversi per il mondo/i);
+});
+
 test('dark mode: page background is dark', async ({ page }) => {
   await open(page, '/browse', 'dark');
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
