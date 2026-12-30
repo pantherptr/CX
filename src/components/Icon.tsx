@@ -12,7 +12,7 @@ import {
   Play, Volume2, VolumeX, Truck, Package, Tag,
   GitCompare, Target, Handshake, Building2, Plane,
   Bookmark, Share2, MoreHorizontal, Pencil, Trash2, Pin, Image, Eye, ThumbsUp,
-  SwitchCamera, EyeOff, House, Archive,
+  SwitchCamera, EyeOff, House, Archive, Smartphone,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -31,7 +31,7 @@ export type IconName =
   | 'minus' | 'truck' | 'package' | 'tag' | 'compare'
   | 'target' | 'handshake' | 'building' | 'plane'
   | 'bookmark' | 'share' | 'moreHorizontal' | 'edit' | 'trash' | 'pinned' | 'image' | 'eye' | 'eyeOff' | 'like'
-  | 'cameraFlip' | 'house' | 'archive';
+  | 'cameraFlip' | 'house' | 'archive' | 'smartphone';
 
 /**
  * Every icon in the product renders through the same Lucide set — one
@@ -57,7 +57,7 @@ const LUCIDE: Record<Exclude<IconName, 'twitter' | 'instagram' | 'linkedin'>, Lu
   instant: Zap, snowflake: Snowflake, music: Music, apple: Apple, info: Info,
   verified: BadgeCheck, bag: Briefcase, trophy: Trophy, gift: Gift, pause: Pause,
   play: Play, volume: Volume2, volumeOff: VolumeX, minus: Minus,
-  truck: Truck, package: Package, tag: Tag,
+  truck: Truck, package: Package, tag: Tag, smartphone: Smartphone,
   compare: GitCompare,
   target: Target, handshake: Handshake, building: Building2, plane: Plane,
   bookmark: Bookmark, share: Share2, moreHorizontal: MoreHorizontal,

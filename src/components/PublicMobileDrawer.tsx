@@ -35,7 +35,7 @@ export default function PublicMobileDrawer({
   const gap = useViewportBottomGap();
   const { t } = useLocale();
   const { installed } = useInstall();
-  const findDriveScramble = useScramble(t('Find your next drive'));
+  const findDriveScramble = useScramble(t('Ask X'));
   const signInScramble = useScramble(t('Sign in'));
   const createAccountScramble = useScramble(t('Create an account'));
 
@@ -103,7 +103,7 @@ export default function PublicMobileDrawer({
                 </button>
 
                 {/* -------- The one primary CTA — compact, single line -------- */}
-                <ConciergeLauncher className="btn btn-glint btn-accent-bright btn-lg btn-block !justify-between mb-6" {...findDriveScramble}>
+                <ConciergeLauncher className="btn btn-glint btn-lg btn-block !justify-between mb-6 border border-line-strong bg-surface text-ink hover:bg-panel" {...findDriveScramble}>
                   <span className="btn-glint__sweep" aria-hidden="true" />
                   {findDriveScramble.display} <Icon name="arrowRight" size={17} />
                 </ConciergeLauncher>
@@ -112,7 +112,7 @@ export default function PublicMobileDrawer({
                     List Your Car gets a quiet green tint (an important
                     business action) without turning into its own block. -------- */}
                 <nav className="flex flex-col gap-0.5">
-                  <SignalNavCard onClick={() => onClose()} subtitle={t('Community')} />
+                  <SignalNavCard onClick={() => onClose()} subtitle={t('Become the next Batman')} />
                   {links.map((l) => {
                     const isListCar = l.to === '/list-your-car';
                     return (
@@ -134,7 +134,7 @@ export default function PublicMobileDrawer({
                   })}
                   {!installed && (
                     <button type="button" onClick={() => { onClose(); window.setTimeout(openInstallSheet, 200); }} className={navRowClass(false)}>
-                      <NavIconTile icon="phone" />
+                      <NavIconTile icon="smartphone" />
                       <span className="flex-1 text-left">{t('Get the app')}</span>
                       <Icon name="chevronRight" size={16} className="text-faint" />
                     </button>
