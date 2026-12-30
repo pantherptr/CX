@@ -401,15 +401,15 @@ export default function Home() {
                 <SignalS size={17} animated />
                 {t('CX SIGNAL')}
               </p>
-              <BlurText as="h2" className="mt-5 max-w-xl font-display text-3xl font-semibold leading-[1.05] text-ink text-balance sm:text-5xl" text={t('Great drives deserve to be shared.')} />
+              <BlurText as="h2" className="mt-5 max-w-xl font-display text-3xl font-semibold leading-[1.05] text-ink text-balance sm:text-5xl" text={t('Become the next Batman')} />
               <p className="mt-3 max-w-md text-copy leading-snug text-muted">
-                {t('News, new cars and real stories from the CX world.')}
+                {t('Send us a photo or a video. If we pick it, we publish it with your name: more visibility and more popularity for you.')}
               </p>
               <ul className="mt-5 grid grid-cols-3 gap-2">
                 {([
                   { kind: 'broadcast', title: 'Straight from CX' },
-                  { kind: 'heart', title: 'Real stories' },
-                  { kind: 'growth', title: 'A stage for your car' },
+                  { kind: 'heart', title: 'Send us your shot' },
+                  { kind: 'growth', title: 'More visibility for you' },
                 ] as { kind: ProtectionKind; title: string }[]).map((f) => (
                   <li key={f.title} className="flex flex-col items-start gap-2 rounded-2xl border border-line bg-surface p-3">
                     <ProtectionIcon kind={f.kind} size="sm" />

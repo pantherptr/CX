@@ -9,6 +9,7 @@ import type { Lang } from './countries';
 type Row = [en: string, it: string, ro: string, es: string];
 
 const ROWS: Row[] = [
+    ["More visibility for you", "Più visibilità per te", "Mai multă vizibilitate pentru tine", "Más visibilidad para ti"],
     ["Become the next Batman", "Diventa il prossimo Batman", "Devino următorul Batman", "Conviértete en el próximo Batman"],
     ["Send us your shot: CX publishes the best ones.", "Mandaci il tuo scatto: CX pubblica i migliori.", "Trimite-ne fotografia ta: CX le publică pe cele mai bune.", "Envíanos tu foto: CX publica las mejores."],
     ["Verify your profile — two minutes, and your badge builds trust.", "Verifica il tuo profilo: bastano due minuti e il badge dà fiducia.", "Verifică-ți profilul: durează două minute, iar insigna inspiră încredere.", "Verifica tu perfil: son dos minutos y la insignia genera confianza."],
