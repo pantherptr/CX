@@ -37,6 +37,8 @@ export async function fetchMySubmissions(userId: string): Promise<MySubmission[]
     .from('signal_submissions')
     .select('id, status, media_paths, post_id, created_at')
     .eq('user_id', userId)
+    // a published shot whose post was deleted keeps its row (post_id goes null): nothing left to show
+    .or('status.neq.published,post_id.not.is.null')
     .order('created_at', { ascending: false })
     .limit(6);
   if (error || !data) return [];
