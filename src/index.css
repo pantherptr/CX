@@ -2103,7 +2103,9 @@
 
 /* Login: a bright line that travels around the card's edge. */
 @property --beam-angle { syntax: '<angle>'; initial-value: 0deg; inherits: true; }
-.auth-beam { position: relative; border-radius: 28px; }
+.auth-beam { position: relative; border-radius: 28px; animation: auth-beam 9s linear infinite; }
+@keyframes auth-beam { to { --beam-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .auth-beam { animation: none; } }
 .auth-beam::before,
 .auth-beam::after {
   content: '';

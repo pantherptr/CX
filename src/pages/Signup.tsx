@@ -66,17 +66,17 @@ export default function Signup() {
   return (
     <AuthCard title="Create your account" subtitle="Rent or list a car on CX">
       <form onSubmit={onSubmit} className="mt-7 space-y-3.5">
-        <AuthItem stop className="relative">
+        <AuthItem className="relative">
           <label className="sr-only" htmlFor="name">Full name</label>
           <Icon name="user" size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
           <input id="name" required autoComplete="name" placeholder="Full name" className="input !h-12 !pl-11 !text-[16px]" value={fullName} onChange={(e) => setFullName(e.target.value)} />
         </AuthItem>
-        <AuthItem stop className="relative">
+        <AuthItem className="relative">
           <label className="sr-only" htmlFor="email">Email</label>
           <Icon name="message" size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
           <input id="email" type="email" required autoComplete="email" placeholder="Email address" className="input !h-12 !pl-11 !text-[16px]" value={email} onChange={(e) => setEmail(e.target.value)} />
         </AuthItem>
-        <AuthItem stop className="relative">
+        <AuthItem className="relative">
           <label className="sr-only" htmlFor="password">Password</label>
           <Icon name="lock" size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
           <input id="password" type={showPassword ? 'text' : 'password'} required minLength={6} autoComplete="new-password" placeholder="Password (min. 6 characters)" className="input !h-12 !pl-11 !pr-12 !text-[16px]" value={password} onChange={(e) => setPassword(e.target.value)} />
@@ -85,7 +85,7 @@ export default function Signup() {
           </button>
         </AuthItem>
         {error && <p className="rounded-xl bg-danger/10 px-3 py-2.5 text-detail text-danger">{t(error)}</p>}
-        <AuthItem stop>
+        <AuthItem>
           <button type="submit" disabled={submitting} className="btn btn-glint btn-primary btn-block btn-lg" {...(submitting ? {} : createAccountScramble)}>
             <span className="btn-glint__sweep" aria-hidden="true" />
             {submitting ? 'Creating account…' : createAccountScramble.display}
@@ -105,12 +105,12 @@ export default function Signup() {
         <Link to="/browse" className="btn btn-secondary btn-block btn-lg">{t('Continue as guest')}</Link>
       </AuthItem>
 
-      <AuthItem stop>
+      <AuthItem>
         <AuthDivider />
         <GoogleSignInButton label="Sign up with Google" />
       </AuthItem>
 
-      <AuthItem stop>
+      <AuthItem>
         <p className="mt-6 text-center text-body text-muted">
           Already have an account?{' '}
           <Link to="/login" className="font-semibold text-ink underline underline-offset-2">Sign in</Link>
