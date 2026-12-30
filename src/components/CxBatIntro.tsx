@@ -55,9 +55,11 @@ export function ChromeBat({ className = '' }: { className?: string }) {
  * wordmark every few seconds; the owner asked for a calmer, "serious" site, so it just sits still now.
  */
 export function CxBatIntro({ className = '' }: { className?: string }) {
+  // the box carries the drawing's own proportions: with `w-auto` on the svg, iPhone Safari could
+  // give the box no width and the bat hung off the left edge of the screen
   return (
-    <span className={`relative inline-grid place-items-center ${className}`}>
-      <ChromeBat className="col-start-1 row-start-1 h-full w-auto text-ink" />
+    <span className={`relative inline-block aspect-[1110/500] ${className}`}>
+      <ChromeBat className="block h-full w-full text-ink" />
     </span>
   );
 }
